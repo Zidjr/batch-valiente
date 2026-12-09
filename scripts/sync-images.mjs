@@ -106,6 +106,7 @@ function main() {
   const gallery = copyCategory("gallery");
   const sizeGuides = copyCategory("size-guides");
   const delivery = copyCategory("delivery");
+  copyCategory("placeholders");
 
   const defaultProduct =
     products["default-garment"] ?? "/images/products/default-garment.svg";

@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "@fontsource/space-grotesk/400.css";
 import "@fontsource/inter/400.css";
 import "./globals.css";
 import { LocaleProvider } from "@/lib/i18n/LocaleContext";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+
+const obviously = localFont({
+  src: "../../assets/fonts/obviously-demo/ObviouslyDemo-Black.otf",
+  weight: "900",
+  style: "normal",
+  variable: "--font-obviously",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Batch",
@@ -42,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={obviously.variable}>
       <body className="font-sans antialiased bg-valiente-canvas text-valiente-signal min-h-screen flex flex-col uppercase">
         <LocaleProvider>
           <SiteHeader />

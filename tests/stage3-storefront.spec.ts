@@ -145,15 +145,20 @@ test.describe("Stage 3: Bilingual Storefront & Flying Papers UI", () => {
     await page.goto("/");
 
     await expect(page.locator("#gallery")).toContainText("Broke Millionaires");
-    await expect(page.locator("#gallery img")).toHaveCount(7);
+    await expect(page.getByTestId("past-batch-entry")).toHaveCount(1);
+    await expect(page.locator("#gallery img")).toHaveCount(3);
     await expect(page.locator("#delivery-policy img")).toHaveCount(0);
     const gallerySrcs = await page
       .locator("#gallery img")
       .evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).src));
-    for (const src of gallerySrcs) {
-      expect(src).toMatch(/\.jpg$/);
+    expect(gallerySrcs).toHaveLength(3);
+    expect(gallerySrcs[0]).toMatch(/\/images\/gallery\/batch-01\.jpg$/);
+    expect(gallerySrcs[1]).toMatch(/\/images\/gallery\/batch-02\.jpg$/);
+    expect(gallerySrcs[2]).toMatch(/\/images\/gallery\/batch-04\.jpg$/);
+    for (const forbidden of ["batch-03", "batch-05", "batch-06", "batch-07"]) {
+      expect(gallerySrcs.some((s) => s.includes(forbidden))).toBe(false);
     }
-    await expect(page.getByTestId("gallery-video-slots")).toBeVisible();
+    await expect(page.getByTestId("gallery-video-slots")).toHaveCount(0);
     const policyText = (await page.locator("#delivery-policy").textContent()) ?? "";
     expect(policyText).toContain("DELIVERY & PRODUCTION POLICY");
     expect(policyText).toContain(
@@ -208,27 +213,9 @@ test.describe("Stage 3: Bilingual Storefront & Flying Papers UI", () => {
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
-    // Check Size Guide exact confirmed numbers, TBD marks for FW25 Hoodie Set, and all 7 diagram images
+    // Check Size Guide is tables-only (0 chart images, all measurement tables intact)
     await page.goto("/size-guide");
-    await expect(page.locator("main img")).toHaveCount(7);
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    const sizeGuideBroken = await page.evaluate(async () => {
-      const imgs = Array.from(document.querySelectorAll("img"));
-      await Promise.all(
-        imgs.map((img) =>
-          img.complete
-            ? Promise.resolve()
-            : new Promise((res) => {
-                img.addEventListener("load", res, { once: true });
-                img.addEventListener("error", res, { once: true });
-              })
-        )
-      );
-      return imgs
-        .filter((img) => !img.complete || img.naturalWidth === 0)
-        .map((img) => img.src);
-    });
-    expect(sizeGuideBroken).toEqual([]);
+    await expect(page.locator("main img")).toHaveCount(0);
     const mainText = (await page.locator("main").textContent()) ?? "";
     // Zip-ups
     expect(mainText).toContain("65");
@@ -261,7 +248,7 @@ test.describe("Stage 3: Bilingual Storefront & Flying Papers UI", () => {
     // FW25 Hoodie Set still TBC
     expect(mainText).toContain("To be confirmed by owner");
 
-    // Check /shop renders 5 real-photo products (13 images total, zero baby tees) whether connected to live Supabase or preview slots
+    // Check /shop renders 5 real-photo products (9 curated images total, zero baby tees) whether connected to live Supabase or preview slots
     await page.goto("/shop");
     await expect(
       page.locator('[data-testid^="product-card-"], [data-testid^="product-slot-"]')
@@ -270,7 +257,22 @@ test.describe("Stage 3: Bilingual Storefront & Flying Papers UI", () => {
     await expect(page.getByTestId("product-card-white-baby-tee")).toHaveCount(0);
     await expect(page.getByTestId("product-slot-black-baby-tee")).toHaveCount(0);
     await expect(page.getByTestId("product-slot-white-baby-tee")).toHaveCount(0);
-    await expect(page.locator("main img")).toHaveCount(13);
+    await expect(page.locator("main img")).toHaveCount(9);
+
+    // Confirm removed image files were NOT deleted from disk
+    for (const keptFile of [
+      "assets/images/size-guides/zip-ups.jpg",
+      "assets/images/gallery/batch-03.jpg",
+      "assets/images/gallery/batch-07.jpg",
+      "assets/images/products/blue-striped-shirt-3.jpg",
+      "assets/images/products/fw25-hoodie-set-black-3.jpg",
+      "assets/images/products/white-olive-ringer-t-shirt-2.jpg",
+    ]) {
+      expect(
+        fs.existsSync(path.join(ROOT, keptFile)),
+        `Expected ${keptFile} to remain on disk`
+      ).toBe(true);
+    }
 
     // Check mobile viewport (390x844) across public routes for horizontal overflow
     await page.setViewportSize({ width: 390, height: 844 });
@@ -415,24 +417,33 @@ test.describe("Stage 3: Bilingual Storefront & Flying Papers UI", () => {
         "Price TBC"
       );
 
-      // Verify desktop carousel controls on blue-striped-shirt (4 photos) & ringer tees (2 photos)
+      // Verify curated desktop carousel controls: blue-striped (2), fw25-black (2), ringer tees (2)
       await expect(
         page.getByTestId("carousel-blue-striped-shirt-counter")
-      ).toContainText("1 / 4");
+      ).toContainText("1 / 2");
       await page.getByTestId("carousel-blue-striped-shirt-next").click();
       await expect(
         page.getByTestId("carousel-blue-striped-shirt-counter")
-      ).toContainText("2 / 4");
-      await page.getByTestId("carousel-blue-striped-shirt-dot-3").click();
+      ).toContainText("2 / 2");
       await expect(
-        page.getByTestId("carousel-blue-striped-shirt-counter")
-      ).toContainText("4 / 4");
+        page.getByTestId("carousel-fw25-hoodie-set-black-counter")
+      ).toContainText("1 / 2");
       await expect(
         page.getByTestId("carousel-brown-white-ringer-t-shirt-counter")
       ).toContainText("1 / 2");
       await expect(
         page.getByTestId("carousel-white-olive-ringer-t-shirt-counter")
       ).toContainText("1 / 2");
+      await expect(
+        page.getByTestId("carousel-white-olive-ringer-t-shirt-placeholder-badge")
+      ).toHaveCount(0);
+      await page.getByTestId("carousel-white-olive-ringer-t-shirt-next").click();
+      await expect(
+        page.getByTestId("carousel-white-olive-ringer-t-shirt-counter")
+      ).toContainText("2 / 2");
+      await expect(
+        page.getByTestId("carousel-white-olive-ringer-t-shirt-placeholder-badge")
+      ).toContainText("PLACEHOLDER");
 
       const shopBrokenImages = await page.evaluate(async () => {
         const imgs = Array.from(document.querySelectorAll("img"));
@@ -456,10 +467,24 @@ test.describe("Stage 3: Bilingual Storefront & Flying Papers UI", () => {
       const shopProductImgSrcs = await page
         .locator("main img")
         .evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).src));
-      expect(shopProductImgSrcs).toHaveLength(13);
+      expect(shopProductImgSrcs).toHaveLength(9);
       for (const src of shopProductImgSrcs) {
         expect(src).toMatch(/\.jpg$/);
       }
+      for (const removed of [
+        "blue-striped-shirt-3.jpg",
+        "blue-striped-shirt-4.jpg",
+        "fw25-hoodie-set-black-3.jpg",
+        "fw25-hoodie-set-black-4.jpg",
+        "white-olive-ringer-t-shirt-2.jpg",
+      ]) {
+        expect(shopProductImgSrcs.some((s) => s.includes(removed))).toBe(false);
+      }
+      expect(
+        shopProductImgSrcs.some((s) =>
+          s.includes("ringer-tee-white-olive-placeholder-clean.jpg")
+        )
+      ).toBe(true);
       await expect(
         page.getByTestId("product-card-blue-striped-shirt")
       ).toContainText("LE 600");
@@ -486,10 +511,11 @@ test.describe("Stage 3: Bilingual Storefront & Flying Papers UI", () => {
       await expect(page.getByRole("button", { name: /S · Brown-white/ })).toBeVisible();
       await expect(page.locator("main")).toContainText("LE 490");
 
-      // Open blue striped shirt detail page (4-photo carousel)
+      // Open blue striped shirt detail page (2-photo carousel, no unavailable reel slot)
       await page.goto(`http://127.0.0.1:${port}/product?slug=blue-striped-shirt`);
-      await expect(page.getByTestId("product-carousel-counter")).toContainText("1 / 4");
+      await expect(page.getByTestId("product-carousel-counter")).toContainText("1 / 2");
       await expect(page.getByTestId("product-thumbnail-strip")).toBeVisible();
+      await expect(page.locator("main")).not.toContainText("REEL SLOT READY");
 
       // Open unpriced FW25 Hoodie Set detail page -> shows Price TBC + quote CTA + loaded image
       await page.goto(`http://127.0.0.1:${port}/product?slug=fw25-hoodie-set-brown`);

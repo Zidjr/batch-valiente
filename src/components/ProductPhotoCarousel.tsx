@@ -2,6 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import { useLocale } from "@/lib/i18n/LocaleContext";
+import { isPlaceholderImagePath } from "@/lib/images/slots";
 
 interface ProductPhotoCarouselProps {
   images: string[];
@@ -16,6 +18,7 @@ export function ProductPhotoCarousel({
   testIdPrefix,
   showThumbnails = false,
 }: ProductPhotoCarouselProps) {
+  const { locale } = useLocale();
   const safeImages =
     images.length > 0 ? images : ["/images/products/default-garment.svg"];
   const [activeIndex, setActiveIndex] = useState(0);
@@ -24,6 +27,9 @@ export function ProductPhotoCarousel({
 
   const currentIdx = activeIndex < safeImages.length ? activeIndex : 0;
   const hasMultiple = safeImages.length > 1;
+  const currentIsPlaceholder = isPlaceholderImagePath(
+    safeImages[currentIdx] ?? ""
+  );
 
   function goTo(nextIdx: number) {
     if (!hasMultiple) return;
@@ -74,11 +80,26 @@ export function ProductPhotoCarousel({
                 unoptimized
                 loading="eager"
                 draggable={false}
-                className="object-cover object-top select-none"
+                className={`object-cover select-none ${
+                  isPlaceholderImagePath(src) ? "object-center" : "object-top"
+                }`}
               />
             </div>
           ))}
         </div>
+
+        {currentIsPlaceholder && (
+          <span
+            data-testid={
+              testIdPrefix
+                ? `${testIdPrefix}-placeholder-badge`
+                : "product-placeholder-badge"
+            }
+            className="absolute top-4 start-4 px-2.5 py-1 border border-valiente-signal bg-valiente-canvas text-[11px] uppercase tracking-[0.06em] text-valiente-signal pointer-events-none"
+          >
+            {locale === "ar" ? "صورة تجريبية" : "PLACEHOLDER"}
+          </span>
+        )}
 
         {hasMultiple && (
           <>

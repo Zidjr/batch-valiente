@@ -1,8 +1,6 @@
 "use client";
 
-import Image from "next/image";
 import { SketchRulerIcon } from "@/components/SketchIcons";
-import { SIZE_GUIDE_SLOT_IMAGES } from "@/lib/images/slots";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { COPY, pickText } from "@/lib/i18n/copy";
 
@@ -68,19 +66,6 @@ export default function SizeGuidePage() {
           <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.zipUps.title, locale)}
           </h2>
-          {SIZE_GUIDE_SLOT_IMAGES["zip-ups"] && (
-            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
-              <div className="relative w-full aspect-[3/4] max-h-[520px]">
-                <Image
-                  src={SIZE_GUIDE_SLOT_IMAGES["zip-ups"]}
-                  alt={pickText(COPY.sizeGuide.zipUps.title, locale)}
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          )}
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
@@ -117,19 +102,6 @@ export default function SizeGuidePage() {
           <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.ringerTee.title, locale)}
           </h2>
-          {SIZE_GUIDE_SLOT_IMAGES["ringer-tee"] && (
-            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
-              <div className="relative w-full aspect-[3/4] max-h-[520px]">
-                <Image
-                  src={SIZE_GUIDE_SLOT_IMAGES["ringer-tee"]}
-                  alt={pickText(COPY.sizeGuide.ringerTee.title, locale)}
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          )}
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
@@ -178,19 +150,6 @@ export default function SizeGuidePage() {
           <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.babyTee.title, locale)}
           </h2>
-          {SIZE_GUIDE_SLOT_IMAGES["baby-tee"] && (
-            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
-              <div className="relative w-full aspect-[3/4] max-h-[520px]">
-                <Image
-                  src={SIZE_GUIDE_SLOT_IMAGES["baby-tee"]}
-                  alt={pickText(COPY.sizeGuide.babyTee.title, locale)}
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          )}
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
@@ -231,19 +190,6 @@ export default function SizeGuidePage() {
           <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.sweatpants.title, locale)}
           </h2>
-          {SIZE_GUIDE_SLOT_IMAGES["sweatpants"] && (
-            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
-              <div className="relative w-full aspect-[3/4] max-h-[520px]">
-                <Image
-                  src={SIZE_GUIDE_SLOT_IMAGES["sweatpants"]}
-                  alt={pickText(COPY.sizeGuide.sweatpants.title, locale)}
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          )}
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
@@ -288,19 +234,6 @@ export default function SizeGuidePage() {
           <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.fw25HoodieSet.title, locale)}
           </h2>
-          {SIZE_GUIDE_SLOT_IMAGES["fw25-hoodie-set"] && (
-            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-2xl">
-              <div className="relative w-full aspect-[16/10]">
-                <Image
-                  src={SIZE_GUIDE_SLOT_IMAGES["fw25-hoodie-set"]}
-                  alt={pickText(COPY.sizeGuide.fw25HoodieSet.title, locale)}
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          )}
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
@@ -345,19 +278,6 @@ export default function SizeGuidePage() {
           <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.crewnecks.title, locale)}
           </h2>
-          {SIZE_GUIDE_SLOT_IMAGES["crewnecks"] && (
-            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
-              <div className="relative w-full aspect-[3/4] max-h-[520px]">
-                <Image
-                  src={SIZE_GUIDE_SLOT_IMAGES["crewnecks"]}
-                  alt={pickText(COPY.sizeGuide.crewnecks.title, locale)}
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          )}
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
@@ -402,19 +322,6 @@ export default function SizeGuidePage() {
           <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.generalTee.title, locale)}
           </h2>
-          {SIZE_GUIDE_SLOT_IMAGES["general-tee"] && (
-            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
-              <div className="relative w-full aspect-[3/4] max-h-[520px]">
-                <Image
-                  src={SIZE_GUIDE_SLOT_IMAGES["general-tee"]}
-                  alt={pickText(COPY.sizeGuide.generalTee.title, locale)}
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
-              </div>
-            </div>
-          )}
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>

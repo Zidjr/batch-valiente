@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Valiente home page returns 200, uses free Inter + Space Grotesk weight 400 uppercase, #e7a196 canvas, #ff1a00 ink, 64px play circle, zero rounded cards", async ({
+test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviously Normal Black BATCH wordmark, Space Grotesk body, Inter hero statement, single autoplaying video, zero gradients/rounded cards", async ({
   page,
   request,
 }) => {
@@ -20,8 +20,11 @@ test("Valiente home page returns 200, uses free Inter + Space Grotesk weight 400
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
 
-  const heading = page.getByRole("heading", { name: /^BATCH$/ });
+  const heading = page.getByTestId("hero-brand-wordmark");
   await expect(heading).toBeVisible();
+  await expect(page.getByTestId("header-brand-wordmark")).toBeVisible();
+  await expect(page.getByTestId("footer-brand-wordmark")).toBeVisible();
+  await expect(page.getByTestId("hero-statement")).toBeVisible();
   await expect(
     page.locator('img[src*="batch-logo-primary.svg"]')
   ).toHaveCount(0);
@@ -33,6 +36,22 @@ test("Valiente home page returns 200, uses free Inter + Space Grotesk weight 400
 
   const styleCheck = await heading.evaluate((el) => {
     const h1Style = getComputedStyle(el);
+    const headerEl = document.querySelector(
+      '[data-testid="header-brand-wordmark"]'
+    ) as HTMLElement | null;
+    const footerEl = document.querySelector(
+      '[data-testid="footer-brand-wordmark"]'
+    ) as HTMLElement | null;
+    const statementEl = document.querySelector(
+      '[data-testid="hero-statement"]'
+    ) as HTMLElement | null;
+    const scrimEl = document.querySelector(
+      '[data-testid="valiente-hero-scrim"]'
+    ) as HTMLElement | null;
+    const headerStyle = headerEl ? getComputedStyle(headerEl) : null;
+    const footerStyle = footerEl ? getComputedStyle(footerEl) : null;
+    const statementStyle = statementEl ? getComputedStyle(statementEl) : null;
+    const scrimStyle = scrimEl ? getComputedStyle(scrimEl) : null;
     const bodyStyle = getComputedStyle(document.body);
     const playEl = document.querySelector(
       '[data-testid="valiente-hero-play"]'
@@ -49,8 +68,20 @@ test("Valiente home page returns 200, uses free Inter + Space Grotesk weight 400
     return {
       h1Family: h1Style.fontFamily,
       h1Weight: h1Style.fontWeight,
+      h1Color: h1Style.color,
       h1Transform: h1Style.textTransform,
-      h1SizePx: parseFloat(h1Style.fontSize),
+      headerFamily: headerStyle?.fontFamily ?? "",
+      headerWeight: headerStyle?.fontWeight ?? "",
+      headerColor: headerStyle?.color ?? "",
+      headerTransform: headerStyle?.textTransform ?? "",
+      footerFamily: footerStyle?.fontFamily ?? "",
+      footerWeight: footerStyle?.fontWeight ?? "",
+      footerColor: footerStyle?.color ?? "",
+      footerTransform: footerStyle?.textTransform ?? "",
+      statementFamily: statementStyle?.fontFamily ?? "",
+      statementWeight: statementStyle?.fontWeight ?? "",
+      statementTransform: statementStyle?.textTransform ?? "",
+      scrimBgImage: scrimStyle?.backgroundImage ?? "",
       bodyFamily: bodyStyle.fontFamily,
       bodyWeight: bodyStyle.fontWeight,
       bodyTransform: bodyStyle.textTransform,
@@ -65,16 +96,30 @@ test("Valiente home page returns 200, uses free Inter + Space Grotesk weight 400
     };
   });
 
-  expect(styleCheck.h1Family.toLowerCase()).toContain("inter");
-  expect(styleCheck.h1Weight).toBe("400");
+  expect(styleCheck.h1Family.toLowerCase()).toContain("obviously");
+  expect(styleCheck.h1Weight).toBe("900");
+  expect(styleCheck.h1Color).toBe("rgb(255, 26, 0)");
   expect(styleCheck.h1Transform).toBe("uppercase");
-  expect(styleCheck.h1SizePx).toBeGreaterThanOrEqual(128);
-  expect(styleCheck.h1SizePx).toBeLessThanOrEqual(245);
+
+  expect(styleCheck.headerFamily.toLowerCase()).toContain("obviously");
+  expect(styleCheck.headerWeight).toBe("900");
+  expect(styleCheck.headerColor).toBe("rgb(255, 26, 0)");
+  expect(styleCheck.headerTransform).toBe("uppercase");
+
+  expect(styleCheck.footerFamily.toLowerCase()).toContain("obviously");
+  expect(styleCheck.footerWeight).toBe("900");
+  expect(styleCheck.footerColor).toBe("rgb(255, 26, 0)");
+  expect(styleCheck.footerTransform).toBe("uppercase");
+
+  expect(styleCheck.statementFamily.toLowerCase()).toContain("inter");
+  expect(styleCheck.statementWeight).toBe("400");
+  expect(styleCheck.statementTransform).toBe("uppercase");
+  expect(styleCheck.scrimBgImage).toBe("none");
 
   expect(styleCheck.bodyFamily).toContain("Space Grotesk");
   expect(styleCheck.bodyWeight).toBe("400");
   expect(styleCheck.bodyTransform).toBe("uppercase");
-  expect(styleCheck.bodyBg).toBe("rgb(231, 161, 150)");
+  expect(styleCheck.bodyBg).toBe("rgb(246, 241, 231)");
   expect(styleCheck.bodyColor).toBe("rgb(255, 26, 0)");
 
   expect(Math.round(styleCheck.playWidth)).toBe(64);

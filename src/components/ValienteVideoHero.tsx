@@ -55,7 +55,8 @@ export function ValienteVideoHero() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-valiente-midnight/55 via-valiente-midnight/45 to-valiente-midnight/65 pointer-events-none"
+          data-testid="valiente-hero-scrim"
+          className="absolute inset-0 bg-valiente-midnight/50 pointer-events-none"
         />
       </div>
 
@@ -69,9 +70,12 @@ export function ValienteVideoHero() {
         </span>
       </div>
 
-      {/* Center hero statement (Inter 128-245px weight 400) + 64px outlined play/pause circle */}
+      {/* Center brand wordmark (Obviously Normal Black) + 64px outlined play/pause circle + Inter statement */}
       <div className="relative z-10 w-full px-4 sm:px-8 py-12 flex flex-col items-center justify-center text-center gap-8 sm:gap-10">
-        <h1 className="font-hero-statement text-valiente-signal text-[clamp(4.5rem,15vw,15.3125rem)] select-none">
+        <h1
+          data-testid="hero-brand-wordmark"
+          className="font-brand-wordmark text-valiente-signal text-[clamp(4.5rem,15vw,14rem)] select-none"
+        >
           {pickText(COPY.hero.headline, locale)}
         </h1>
 
@@ -110,7 +114,10 @@ export function ValienteVideoHero() {
           )}
         </button>
 
-        <p className="font-hero-statement text-xs sm:text-sm tracking-[0.04em] leading-relaxed text-valiente-signal max-w-xl">
+        <p
+          data-testid="hero-statement"
+          className="font-hero-statement text-base sm:text-xl md:text-2xl tracking-[-0.02em] leading-[1.2] text-valiente-signal max-w-3xl"
+        >
           {pickText(COPY.hero.subhead, locale)}
         </p>
       </div>

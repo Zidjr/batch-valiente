@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-valiente-canvas: #e7a196;
+  --color-valiente-canvas: #f6f1e7;
   --color-valiente-signal: #ff1a00;
   --color-valiente-midnight: #0a0a0a;
 
@@ -9,12 +9,13 @@
   --color-brick-red: #ff1a00;
   --color-carbon: #ff1a00;
   --color-press-black: #ff1a00;
-  --color-soft-grey: #e7a196;
-  --color-cream-white: #e7a196;
+  --color-soft-grey: #f6f1e7;
+  --color-cream-white: #f6f1e7;
 
   --radius-card: 0px;
   --radius-pill: 0px;
 
+  --font-brand: var(--font-obviously), "Space Grotesk", "Geeza Pro", "Arial", sans-serif;
   --font-hero: "Inter", "Geeza Pro", "Arial", sans-serif;
   --font-display: "Space Grotesk", "Geeza Pro", "Arial", sans-serif;
   --font-sans: "Space Grotesk", "Geeza Pro", "Arial", sans-serif;
@@ -24,7 +25,7 @@
 @layer base {
   html,
   body {
-    background-color: #e7a196;
+    background-color: #f6f1e7;
     color: #ff1a00;
     font-family: "Space Grotesk", "Geeza Pro", "Arial", sans-serif;
     font-weight: 400;
@@ -34,7 +35,7 @@
   input,
   textarea,
   select {
-    background-color: #e7a196;
+    background-color: #f6f1e7;
     color: #ff1a00;
     border-color: #ff1a00;
   }
@@ -49,6 +50,11 @@
 *::before,
 *::after {
   box-shadow: none !important;
+}
+
+*:not(.font-brand-wordmark),
+*::before,
+*::after {
   font-weight: 400 !important;
 }
 
@@ -58,12 +64,23 @@
   border-radius: 0 !important;
 }
 
-.font-hero-statement {
-  font-family: "Inter", "Geeza Pro", "Arial", sans-serif;
-  font-weight: 400 !important;
-  letter-spacing: -0.045em;
-  line-height: 0.84;
-  text-transform: uppercase;
+@layer components {
+  .font-brand-wordmark {
+    font-family: var(--font-obviously), "Space Grotesk", "Geeza Pro", "Arial", sans-serif;
+    font-weight: 900 !important;
+    letter-spacing: 0.01em;
+    line-height: 0.88;
+    text-transform: uppercase;
+    color: #ff1a00;
+  }
+
+  .font-hero-statement {
+    font-family: "Inter", "Geeza Pro", "Arial", sans-serif;
+    font-weight: 400 !important;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
 }
 
 .valiente-play-circle {

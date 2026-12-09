@@ -11,7 +11,7 @@ import {
 } from "@/components/SketchIcons";
 import { ValienteVideoHero } from "@/components/ValienteVideoHero";
 import { useLocale } from "@/lib/i18n/LocaleContext";
-import { GALLERY_SLOT_IMAGES } from "@/lib/images/slots";
+import { CURATED_GALLERY_BATCH_IMAGES } from "@/lib/images/slots";
 import { PAST_BATCHES_VIDEO_SLOTS } from "@/lib/videos/slots";
 import { COPY, pickText } from "@/lib/i18n/copy";
 import {
@@ -81,6 +81,9 @@ export default function HomePage() {
   }
 
   const cleanWa = whatsappNumber.replace(/[^0-9]/g, "");
+  const lookbookVideoSlots = PAST_BATCHES_VIDEO_SLOTS.filter(
+    (slot) => slot.available && Boolean(slot.videoSrc) && slot.id !== "first-drop"
+  );
 
   return (
     <main className="w-full bg-valiente-canvas text-valiente-signal">
@@ -136,58 +139,78 @@ export default function HomePage() {
           </p>
         </div>
 
-        {/* 6 Curated Vertical 9:16 Reel Slots (drop-in ready for assets/videos.zip) */}
-        <div
-          data-testid="gallery-video-slots"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 border-y border-valiente-signal py-6"
-        >
-          {PAST_BATCHES_VIDEO_SLOTS.map((slot, idx) => (
-            <div key={slot.id} className="space-y-1.5">
-              <span className="block text-[11px] tracking-[0.06em] text-valiente-signal">
-                REEL {String(idx + 1).padStart(2, "0")} · {slot.durationLabel}
-              </span>
-              <p className="text-xs tracking-[0.02em] text-valiente-signal leading-snug">
-                {locale === "ar" ? slot.titleAr : slot.titleEn}
-              </p>
-              <span className="block text-[10px] tracking-[0.04em] opacity-80">
-                {slot.available ? "MP4 ACTIVE" : slot.filename}
-              </span>
-            </div>
-          ))}
-        </div>
+        {/* Lookbook videos — only rendered for MP4 files actually present in repo */}
+        {lookbookVideoSlots.length > 0 && (
+          <div
+            data-testid="gallery-video-slots"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 border-y border-valiente-signal py-8"
+          >
+            {lookbookVideoSlots.map((slot) => (
+              <div key={slot.id} className="space-y-3">
+                <div className="bg-valiente-midnight p-2 border border-valiente-signal">
+                  <video
+                    src={slot.videoSrc ?? undefined}
+                    poster={slot.posterSrc}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full aspect-[9/16] object-cover"
+                  />
+                </div>
+                <p className="text-xs tracking-[0.04em] text-valiente-signal">
+                  {locale === "ar" ? slot.titleAr : slot.titleEn} ·{" "}
+                  {slot.durationLabel}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
 
         {gallery.length === 0 ? (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {GALLERY_SLOT_IMAGES.map((src, idx) => {
-                const caption =
-                  COPY.gallery.slotCaptions[
-                    idx % COPY.gallery.slotCaptions.length
-                  ];
-                return (
-                  <figure
-                    key={src}
-                    data-testid={`gallery-slot-${idx + 1}`}
-                    className="space-y-3"
-                  >
-                    <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal">
+            <article
+              data-testid="past-batch-entry"
+              className="border-t border-valiente-signal pt-8 space-y-6"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <span className="text-xs tracking-[0.06em] px-2.5 py-1 border border-valiente-signal text-valiente-signal self-start">
+                  {pickText(COPY.gallery.mergedBatch.badge, locale)}
+                </span>
+                <h3 className="text-xl sm:text-2xl tracking-[-0.02em] text-valiente-signal uppercase">
+                  {pickText(COPY.gallery.mergedBatch.title, locale)}
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                {CURATED_GALLERY_BATCH_IMAGES.map((src, idx) => {
+                  const altText =
+                    COPY.gallery.mergedBatch.photoAlts[idx] ??
+                    COPY.gallery.mergedBatch.title;
+                  return (
+                    <div
+                      key={src}
+                      data-testid={`gallery-slot-${idx + 1}`}
+                      className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal"
+                    >
                       <div className="relative w-full aspect-[4/5]">
                         <Image
                           src={src}
-                          alt={pickText(caption, locale)}
+                          alt={pickText(altText, locale)}
                           fill
                           unoptimized
                           className="object-cover object-top"
                         />
                       </div>
                     </div>
-                    <figcaption className="text-xs tracking-[0.02em] text-valiente-signal leading-relaxed">
-                      {pickText(caption, locale)}
-                    </figcaption>
-                  </figure>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+
+              <p className="text-xs sm:text-sm tracking-[0.02em] text-valiente-signal leading-relaxed max-w-3xl">
+                {pickText(COPY.gallery.mergedBatch.caption, locale)}
+              </p>
+            </article>
             <p className="text-xs tracking-[0.04em] text-valiente-signal/80">
               {pickText(COPY.gallery.empty, locale)}
             </p>
@@ -201,7 +224,9 @@ export default function HomePage() {
                     <Image
                       src={
                         item.image_path ||
-                        GALLERY_SLOT_IMAGES[idx % GALLERY_SLOT_IMAGES.length]
+                        CURATED_GALLERY_BATCH_IMAGES[
+                          idx % CURATED_GALLERY_BATCH_IMAGES.length
+                        ]
                       }
                       alt={
                         locale === "ar"

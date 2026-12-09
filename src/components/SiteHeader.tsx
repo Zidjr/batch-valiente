@@ -15,7 +15,10 @@ export function SiteHeader() {
           href="/"
           className="inline-flex items-center text-valiente-signal shrink-0 hover:opacity-75 transition-opacity"
         >
-          <span className="font-display text-lg sm:text-xl tracking-[-0.04em] uppercase leading-none">
+          <span
+            data-testid="header-brand-wordmark"
+            className="font-brand-wordmark text-2xl sm:text-3xl leading-none"
+          >
             BATCH
           </span>
         </Link>

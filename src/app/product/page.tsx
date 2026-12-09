@@ -104,7 +104,7 @@ function ProductDetailContent() {
             showThumbnails
           />
 
-          {videoSlot && (
+          {videoSlot && videoSlot.available && videoSlot.videoSrc && (
             <div className="bg-valiente-midnight p-3 border border-valiente-signal space-y-3">
               <div className="flex items-center justify-between text-[11px] tracking-[0.06em] text-valiente-signal">
                 <span>
@@ -112,21 +112,15 @@ function ProductDetailContent() {
                 </span>
                 <span>{videoSlot.durationLabel}</span>
               </div>
-              {videoSlot.available && videoSlot.videoSrc ? (
-                <video
-                  src={videoSlot.videoSrc}
-                  poster={videoSlot.posterSrc}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full aspect-[9/16] max-h-[420px] object-cover"
-                />
-              ) : (
-                <p className="text-[11px] tracking-[0.04em] text-valiente-signal/85">
-                  REEL SLOT READY · {videoSlot.filename}
-                </p>
-              )}
+              <video
+                src={videoSlot.videoSrc}
+                poster={videoSlot.posterSrc}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full aspect-[9/16] max-h-[420px] object-cover"
+              />
             </div>
           )}
         </div>

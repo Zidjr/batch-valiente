@@ -11,7 +11,10 @@ export function SiteFooter() {
     <footer className="w-full bg-valiente-canvas text-valiente-signal border-t border-valiente-signal">
       <div className="w-full px-4 sm:px-8 py-16 sm:py-20 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-10">
         <div className="space-y-3">
-          <span className="block font-display text-3xl sm:text-4xl tracking-[-0.04em] uppercase leading-none text-valiente-signal">
+          <span
+            data-testid="footer-brand-wordmark"
+            className="block font-brand-wordmark text-3xl sm:text-5xl leading-none text-valiente-signal"
+          >
             BATCH
           </span>
           <p className="text-xs sm:text-sm text-valiente-signal max-w-md tracking-[0.02em] leading-relaxed">
