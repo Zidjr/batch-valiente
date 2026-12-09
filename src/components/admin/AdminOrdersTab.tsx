@@ -147,7 +147,7 @@ export function AdminOrdersTab({
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="text-xl font-display font-black text-carbon">
+                      <span className="text-xl font-display tracking-[-0.04em] text-valiente-signal">
                         {order.code}
                       </span>
                       <span

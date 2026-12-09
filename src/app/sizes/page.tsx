@@ -90,7 +90,7 @@ function SizesSheetContent() {
       <div className="border-b border-carbon/15 pb-6 space-y-2">
         <div className="flex items-center gap-3 text-carbon">
           <SketchGroupIcon className="w-8 h-8" />
-          <h1 className="font-display font-black text-4xl sm:text-6xl leading-[0.88] tracking-[0.02em] uppercase">
+          <h1 className="font-display text-4xl sm:text-6xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
             {pickText(COPY.sizes.heading, locale)}
           </h1>
         </div>
@@ -139,7 +139,7 @@ function SizesSheetContent() {
         <div className="space-y-6">
           <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-2xl font-display font-black text-carbon">
+              <p className="text-2xl font-display tracking-[-0.04em] text-valiente-signal">
                 {sheet.code}
               </p>
               <p className="text-xs text-press-black">

@@ -124,7 +124,7 @@ function TrackOrderContent() {
       <div className="border-b border-carbon/15 pb-6 space-y-2">
         <div className="flex items-center gap-3 text-carbon">
           <SketchBoxIcon className="w-8 h-8" />
-          <h1 className="font-display font-black text-4xl sm:text-6xl leading-[0.88] tracking-[0.02em] uppercase">
+          <h1 className="font-display text-4xl sm:text-6xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
             {pickText(COPY.track.heading, locale)}
           </h1>
         </div>
@@ -194,7 +194,7 @@ function TrackOrderContent() {
           <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-carbon/15 pb-4">
               <div>
-                <p className="text-2xl font-display font-black text-carbon">
+                <p className="text-2xl font-display tracking-[-0.04em] text-valiente-signal">
                   {order.code}
                 </p>
                 <p className="text-xs text-press-black">

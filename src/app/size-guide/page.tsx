@@ -49,40 +49,42 @@ export default function SizeGuidePage() {
   const tbd = pickText(COPY.sizeGuide.tbd, locale);
 
   return (
-    <main className="w-full flex-1 bg-cream-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
-        <div className="border-b border-carbon/15 pb-8 space-y-3">
-          <div className="flex items-center gap-3 text-carbon">
-            <SketchRulerIcon className="w-9 h-9" />
-            <h1 className="font-display font-black text-5xl sm:text-7xl leading-[0.86] tracking-[0.02em] uppercase">
+    <main className="w-full flex-1 bg-valiente-canvas text-valiente-signal">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-[120px] sm:py-[160px] space-y-[120px]">
+        <div className="border-b border-valiente-signal pb-10 space-y-4">
+          <div className="flex items-center gap-4 text-valiente-signal">
+            <SketchRulerIcon className="w-9 h-9 shrink-0" />
+            <h1 className="font-display text-5xl sm:text-8xl leading-[0.86] tracking-[-0.045em] uppercase">
               {pickText(COPY.sizeGuide.heading, locale)}
             </h1>
           </div>
-          <p className="text-sm sm:text-base text-press-black max-w-2xl">
+          <p className="text-xs sm:text-sm text-valiente-signal max-w-2xl leading-relaxed">
             {pickText(COPY.sizeGuide.subtitle, locale)}
           </p>
         </div>
 
         {/* Zip-ups — exact owner-confirmed numbers */}
-        <section className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-4">
-          <h2 className="text-2xl text-carbon uppercase">
+        <section className="border-t border-valiente-signal pt-10 space-y-6">
+          <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.zipUps.title, locale)}
           </h2>
           {SIZE_GUIDE_SLOT_IMAGES["zip-ups"] && (
-            <div className="relative w-full aspect-[3/4] max-h-[520px] mx-auto bg-cream-white rounded-[6px] border border-carbon/15 overflow-hidden">
-              <Image
-                src={SIZE_GUIDE_SLOT_IMAGES["zip-ups"]}
-                alt={pickText(COPY.sizeGuide.zipUps.title, locale)}
-                fill
-                unoptimized
-                className="object-contain"
-              />
+            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
+              <div className="relative w-full aspect-[3/4] max-h-[520px]">
+                <Image
+                  src={SIZE_GUIDE_SLOT_IMAGES["zip-ups"]}
+                  alt={pickText(COPY.sizeGuide.zipUps.title, locale)}
+                  fill
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
             </div>
           )}
           <div className="overflow-x-auto">
-            <table className="w-full text-sm border-collapse bg-cream-white rounded-[6px] overflow-hidden border border-carbon/15">
+            <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
-                <tr className="border-b border-carbon/15 text-carbon uppercase text-xs">
+                <tr className="border-b border-valiente-signal text-valiente-signal uppercase text-xs">
                   <th className="p-3 text-start">
                     {pickText(COPY.sizeGuide.sizeCol, locale)}
                   </th>
@@ -98,11 +100,11 @@ export default function SizeGuidePage() {
                 {ZIP_UP_ROWS.map((row) => (
                   <tr
                     key={row.size}
-                    className="border-b border-carbon/10 last:border-b-0"
+                    className="border-b border-valiente-signal/40 last:border-b-0"
                   >
-                    <td className="p-3 text-carbon">{row.size}</td>
-                    <td className="p-3 text-press-black">{row.length}</td>
-                    <td className="p-3 text-press-black">{row.width}</td>
+                    <td className="p-3 text-valiente-signal">{row.size}</td>
+                    <td className="p-3 text-valiente-signal">{row.length}</td>
+                    <td className="p-3 text-valiente-signal">{row.width}</td>
                   </tr>
                 ))}
               </tbody>
@@ -111,25 +113,27 @@ export default function SizeGuidePage() {
         </section>
 
         {/* Ringer T-shirt — owner-confirmed measurements */}
-        <section className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-4">
-          <h2 className="text-2xl text-carbon uppercase">
+        <section className="border-t border-valiente-signal pt-10 space-y-6">
+          <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.ringerTee.title, locale)}
           </h2>
           {SIZE_GUIDE_SLOT_IMAGES["ringer-tee"] && (
-            <div className="relative w-full aspect-[3/4] max-h-[520px] mx-auto bg-cream-white rounded-[6px] border border-carbon/15 overflow-hidden">
-              <Image
-                src={SIZE_GUIDE_SLOT_IMAGES["ringer-tee"]}
-                alt={pickText(COPY.sizeGuide.ringerTee.title, locale)}
-                fill
-                unoptimized
-                className="object-contain"
-              />
+            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
+              <div className="relative w-full aspect-[3/4] max-h-[520px]">
+                <Image
+                  src={SIZE_GUIDE_SLOT_IMAGES["ringer-tee"]}
+                  alt={pickText(COPY.sizeGuide.ringerTee.title, locale)}
+                  fill
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
             </div>
           )}
           <div className="overflow-x-auto">
-            <table className="w-full text-sm border-collapse bg-cream-white rounded-[6px] overflow-hidden border border-carbon/15">
+            <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
-                <tr className="border-b border-carbon/15 text-carbon uppercase text-xs">
+                <tr className="border-b border-valiente-signal text-valiente-signal uppercase text-xs">
                   <th className="p-3 text-start">
                     {pickText(COPY.sizeGuide.sizeCol, locale)}
                   </th>
@@ -154,14 +158,14 @@ export default function SizeGuidePage() {
                 {RINGER_TEE_ROWS.map((row) => (
                   <tr
                     key={row.size}
-                    className="border-b border-carbon/10 last:border-b-0"
+                    className="border-b border-valiente-signal/40 last:border-b-0"
                   >
-                    <td className="p-3 text-carbon">{row.size}</td>
-                    <td className="p-3 text-press-black">{row.chest}</td>
-                    <td className="p-3 text-press-black">{row.length}</td>
-                    <td className="p-3 text-press-black">{row.sleeve}</td>
-                    <td className="p-3 text-press-black">{row.backWidth}</td>
-                    <td className="p-3 text-press-black">{row.armWidth}</td>
+                    <td className="p-3 text-valiente-signal">{row.size}</td>
+                    <td className="p-3 text-valiente-signal">{row.chest}</td>
+                    <td className="p-3 text-valiente-signal">{row.length}</td>
+                    <td className="p-3 text-valiente-signal">{row.sleeve}</td>
+                    <td className="p-3 text-valiente-signal">{row.backWidth}</td>
+                    <td className="p-3 text-valiente-signal">{row.armWidth}</td>
                   </tr>
                 ))}
               </tbody>
@@ -170,25 +174,27 @@ export default function SizeGuidePage() {
         </section>
 
         {/* Baby Tee — owner-confirmed measurements */}
-        <section className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-4">
-          <h2 className="text-2xl text-carbon uppercase">
+        <section className="border-t border-valiente-signal pt-10 space-y-6">
+          <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.babyTee.title, locale)}
           </h2>
           {SIZE_GUIDE_SLOT_IMAGES["baby-tee"] && (
-            <div className="relative w-full aspect-[3/4] max-h-[520px] mx-auto bg-cream-white rounded-[6px] border border-carbon/15 overflow-hidden">
-              <Image
-                src={SIZE_GUIDE_SLOT_IMAGES["baby-tee"]}
-                alt={pickText(COPY.sizeGuide.babyTee.title, locale)}
-                fill
-                unoptimized
-                className="object-contain"
-              />
+            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
+              <div className="relative w-full aspect-[3/4] max-h-[520px]">
+                <Image
+                  src={SIZE_GUIDE_SLOT_IMAGES["baby-tee"]}
+                  alt={pickText(COPY.sizeGuide.babyTee.title, locale)}
+                  fill
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
             </div>
           )}
           <div className="overflow-x-auto">
-            <table className="w-full text-sm border-collapse bg-cream-white rounded-[6px] overflow-hidden border border-carbon/15">
+            <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
-                <tr className="border-b border-carbon/15 text-carbon uppercase text-xs">
+                <tr className="border-b border-valiente-signal text-valiente-signal uppercase text-xs">
                   <th className="p-3 text-start">
                     {pickText(COPY.sizeGuide.sizeCol, locale)}
                   </th>
@@ -207,12 +213,12 @@ export default function SizeGuidePage() {
                 {BABY_TEE_ROWS.map((row) => (
                   <tr
                     key={row.size}
-                    className="border-b border-carbon/10 last:border-b-0"
+                    className="border-b border-valiente-signal/40 last:border-b-0"
                   >
-                    <td className="p-3 text-carbon">{row.size}</td>
-                    <td className="p-3 text-press-black">{row.bust}</td>
-                    <td className="p-3 text-press-black">{row.waist}</td>
-                    <td className="p-3 text-press-black">{row.length}</td>
+                    <td className="p-3 text-valiente-signal">{row.size}</td>
+                    <td className="p-3 text-valiente-signal">{row.bust}</td>
+                    <td className="p-3 text-valiente-signal">{row.waist}</td>
+                    <td className="p-3 text-valiente-signal">{row.length}</td>
                   </tr>
                 ))}
               </tbody>
@@ -221,25 +227,27 @@ export default function SizeGuidePage() {
         </section>
 
         {/* Sweatpants — owner-confirmed measurements */}
-        <section className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-4">
-          <h2 className="text-2xl text-carbon uppercase">
+        <section className="border-t border-valiente-signal pt-10 space-y-6">
+          <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.sweatpants.title, locale)}
           </h2>
           {SIZE_GUIDE_SLOT_IMAGES["sweatpants"] && (
-            <div className="relative w-full aspect-[3/4] max-h-[520px] mx-auto bg-cream-white rounded-[6px] border border-carbon/15 overflow-hidden">
-              <Image
-                src={SIZE_GUIDE_SLOT_IMAGES["sweatpants"]}
-                alt={pickText(COPY.sizeGuide.sweatpants.title, locale)}
-                fill
-                unoptimized
-                className="object-contain"
-              />
+            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
+              <div className="relative w-full aspect-[3/4] max-h-[520px]">
+                <Image
+                  src={SIZE_GUIDE_SLOT_IMAGES["sweatpants"]}
+                  alt={pickText(COPY.sizeGuide.sweatpants.title, locale)}
+                  fill
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
             </div>
           )}
           <div className="overflow-x-auto">
-            <table className="w-full text-sm border-collapse bg-cream-white rounded-[6px] overflow-hidden border border-carbon/15">
+            <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
-                <tr className="border-b border-carbon/15 text-carbon uppercase text-xs">
+                <tr className="border-b border-valiente-signal text-valiente-signal uppercase text-xs">
                   <th className="p-3 text-start">
                     {pickText(COPY.sizeGuide.sizeCol, locale)}
                   </th>
@@ -261,13 +269,13 @@ export default function SizeGuidePage() {
                 {SWEATPANTS_ROWS.map((row) => (
                   <tr
                     key={row.size}
-                    className="border-b border-carbon/10 last:border-b-0"
+                    className="border-b border-valiente-signal/40 last:border-b-0"
                   >
-                    <td className="p-3 text-carbon">{row.size}</td>
-                    <td className="p-3 text-press-black">{row.inseam}</td>
-                    <td className="p-3 text-press-black">{row.rise}</td>
-                    <td className="p-3 text-press-black">{row.length}</td>
-                    <td className="p-3 text-press-black">{row.waist}</td>
+                    <td className="p-3 text-valiente-signal">{row.size}</td>
+                    <td className="p-3 text-valiente-signal">{row.inseam}</td>
+                    <td className="p-3 text-valiente-signal">{row.rise}</td>
+                    <td className="p-3 text-valiente-signal">{row.length}</td>
+                    <td className="p-3 text-valiente-signal">{row.waist}</td>
                   </tr>
                 ))}
               </tbody>
@@ -276,25 +284,27 @@ export default function SizeGuidePage() {
         </section>
 
         {/* FW25 Hoodie Set size guide: measurement points only, numbers strictly TBD */}
-        <section className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-4">
-          <h2 className="text-2xl text-carbon uppercase">
+        <section className="border-t border-valiente-signal pt-10 space-y-6">
+          <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.fw25HoodieSet.title, locale)}
           </h2>
           {SIZE_GUIDE_SLOT_IMAGES["fw25-hoodie-set"] && (
-            <div className="relative w-full aspect-[16/10] bg-cream-white rounded-[6px] border border-carbon/15 overflow-hidden">
-              <Image
-                src={SIZE_GUIDE_SLOT_IMAGES["fw25-hoodie-set"]}
-                alt={pickText(COPY.sizeGuide.fw25HoodieSet.title, locale)}
-                fill
-                unoptimized
-                className="object-contain"
-              />
+            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-2xl">
+              <div className="relative w-full aspect-[16/10]">
+                <Image
+                  src={SIZE_GUIDE_SLOT_IMAGES["fw25-hoodie-set"]}
+                  alt={pickText(COPY.sizeGuide.fw25HoodieSet.title, locale)}
+                  fill
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
             </div>
           )}
           <div className="overflow-x-auto">
-            <table className="w-full text-sm border-collapse bg-cream-white rounded-[6px] overflow-hidden border border-carbon/15">
+            <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
-                <tr className="border-b border-carbon/15 text-carbon uppercase text-xs">
+                <tr className="border-b border-valiente-signal text-valiente-signal uppercase text-xs">
                   <th className="p-3 text-start">
                     {pickText(COPY.sizeGuide.sizeCol, locale)}
                   </th>
@@ -316,13 +326,13 @@ export default function SizeGuidePage() {
                 {SIZES.map((size) => (
                   <tr
                     key={size}
-                    className="border-b border-carbon/10 last:border-b-0"
+                    className="border-b border-valiente-signal/40 last:border-b-0"
                   >
-                    <td className="p-3 text-carbon">{size}</td>
-                    <td className="p-3 text-press-black/70 text-xs">{tbd}</td>
-                    <td className="p-3 text-press-black/70 text-xs">{tbd}</td>
-                    <td className="p-3 text-press-black/70 text-xs">{tbd}</td>
-                    <td className="p-3 text-press-black/70 text-xs">{tbd}</td>
+                    <td className="p-3 text-valiente-signal">{size}</td>
+                    <td className="p-3 text-valiente-signal/75 text-xs">{tbd}</td>
+                    <td className="p-3 text-valiente-signal/75 text-xs">{tbd}</td>
+                    <td className="p-3 text-valiente-signal/75 text-xs">{tbd}</td>
+                    <td className="p-3 text-valiente-signal/75 text-xs">{tbd}</td>
                   </tr>
                 ))}
               </tbody>
@@ -331,25 +341,27 @@ export default function SizeGuidePage() {
         </section>
 
         {/* Crewnecks — owner-confirmed Instagram chart */}
-        <section className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-4">
-          <h2 className="text-2xl text-carbon uppercase">
+        <section className="border-t border-valiente-signal pt-10 space-y-6">
+          <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.crewnecks.title, locale)}
           </h2>
           {SIZE_GUIDE_SLOT_IMAGES["crewnecks"] && (
-            <div className="relative w-full aspect-[3/4] max-h-[520px] mx-auto bg-cream-white rounded-[6px] border border-carbon/15 overflow-hidden">
-              <Image
-                src={SIZE_GUIDE_SLOT_IMAGES["crewnecks"]}
-                alt={pickText(COPY.sizeGuide.crewnecks.title, locale)}
-                fill
-                unoptimized
-                className="object-contain"
-              />
+            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
+              <div className="relative w-full aspect-[3/4] max-h-[520px]">
+                <Image
+                  src={SIZE_GUIDE_SLOT_IMAGES["crewnecks"]}
+                  alt={pickText(COPY.sizeGuide.crewnecks.title, locale)}
+                  fill
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
             </div>
           )}
           <div className="overflow-x-auto">
-            <table className="w-full text-sm border-collapse bg-cream-white rounded-[6px] overflow-hidden border border-carbon/15">
+            <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
-                <tr className="border-b border-carbon/15 text-carbon uppercase text-xs">
+                <tr className="border-b border-valiente-signal text-valiente-signal uppercase text-xs">
                   <th className="p-3 text-start">
                     {pickText(COPY.sizeGuide.sizeCol, locale)}
                   </th>
@@ -371,13 +383,13 @@ export default function SizeGuidePage() {
                 {CREWNECK_ROWS.map((row) => (
                   <tr
                     key={row.size}
-                    className="border-b border-carbon/10 last:border-b-0"
+                    className="border-b border-valiente-signal/40 last:border-b-0"
                   >
-                    <td className="p-3 text-carbon">{row.size}</td>
-                    <td className="p-3 text-press-black">{row.back}</td>
-                    <td className="p-3 text-press-black">{row.chest}</td>
-                    <td className="p-3 text-press-black">{row.shoulder}</td>
-                    <td className="p-3 text-press-black">{row.sleeve}</td>
+                    <td className="p-3 text-valiente-signal">{row.size}</td>
+                    <td className="p-3 text-valiente-signal">{row.back}</td>
+                    <td className="p-3 text-valiente-signal">{row.chest}</td>
+                    <td className="p-3 text-valiente-signal">{row.shoulder}</td>
+                    <td className="p-3 text-valiente-signal">{row.sleeve}</td>
                   </tr>
                 ))}
               </tbody>
@@ -386,25 +398,27 @@ export default function SizeGuidePage() {
         </section>
 
         {/* General Oversized Tee — owner-confirmed Instagram chart */}
-        <section className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-4">
-          <h2 className="text-2xl text-carbon uppercase">
+        <section className="border-t border-valiente-signal pt-10 space-y-6">
+          <h2 className="text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
             {pickText(COPY.sizeGuide.generalTee.title, locale)}
           </h2>
           {SIZE_GUIDE_SLOT_IMAGES["general-tee"] && (
-            <div className="relative w-full aspect-[3/4] max-h-[520px] mx-auto bg-cream-white rounded-[6px] border border-carbon/15 overflow-hidden">
-              <Image
-                src={SIZE_GUIDE_SLOT_IMAGES["general-tee"]}
-                alt={pickText(COPY.sizeGuide.generalTee.title, locale)}
-                fill
-                unoptimized
-                className="object-contain"
-              />
+            <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal max-w-xl">
+              <div className="relative w-full aspect-[3/4] max-h-[520px]">
+                <Image
+                  src={SIZE_GUIDE_SLOT_IMAGES["general-tee"]}
+                  alt={pickText(COPY.sizeGuide.generalTee.title, locale)}
+                  fill
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
             </div>
           )}
           <div className="overflow-x-auto">
-            <table className="w-full text-sm border-collapse bg-cream-white rounded-[6px] overflow-hidden border border-carbon/15">
+            <table className="w-full text-sm border-collapse bg-valiente-canvas border border-valiente-signal">
               <thead>
-                <tr className="border-b border-carbon/15 text-carbon uppercase text-xs">
+                <tr className="border-b border-valiente-signal text-valiente-signal uppercase text-xs">
                   <th className="p-3 text-start">
                     {pickText(COPY.sizeGuide.sizeCol, locale)}
                   </th>
@@ -420,11 +434,11 @@ export default function SizeGuidePage() {
                 {GENERAL_TEE_ROWS.map((row) => (
                   <tr
                     key={row.size}
-                    className="border-b border-carbon/10 last:border-b-0"
+                    className="border-b border-valiente-signal/40 last:border-b-0"
                   >
-                    <td className="p-3 text-carbon">{row.size}</td>
-                    <td className="p-3 text-press-black">{row.width}</td>
-                    <td className="p-3 text-press-black">{row.length}</td>
+                    <td className="p-3 text-valiente-signal">{row.size}</td>
+                    <td className="p-3 text-valiente-signal">{row.width}</td>
+                    <td className="p-3 text-valiente-signal">{row.length}</td>
                   </tr>
                 ))}
               </tbody>

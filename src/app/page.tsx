@@ -2,17 +2,17 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   SketchBoxIcon,
   SketchGroupIcon,
-  SketchHoodieIcon,
   SketchMessageIcon,
   SketchProofStampIcon,
   SketchUploadIcon,
 } from "@/components/SketchIcons";
+import { ValienteVideoHero } from "@/components/ValienteVideoHero";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { GALLERY_SLOT_IMAGES } from "@/lib/images/slots";
+import { PAST_BATCHES_VIDEO_SLOTS } from "@/lib/videos/slots";
 import { COPY, pickText } from "@/lib/i18n/copy";
 import {
   fetchStorefrontExtras,
@@ -83,69 +83,37 @@ export default function HomePage() {
   const cleanWa = whatsappNumber.replace(/[^0-9]/g, "");
 
   return (
-    <main className="w-full bg-cream-white">
-      {/* Hero — Flying Papers poster style on simple Swiss grid */}
-      <section
-        className="w-full border-b border-carbon/15 px-4 sm:px-6 py-16 sm:py-24"
-        style={{
-          backgroundImage: "url('/brand/pattern-swiss-grid.svg')",
-          backgroundRepeat: "repeat",
-          backgroundSize: "96px 96px",
-        }}
-      >
-        <div className="max-w-5xl mx-auto flex flex-col items-center text-center gap-6">
-          <p className="text-xs tracking-widest uppercase text-press-black px-4 py-1.5 rounded-[100px] border border-carbon/25 bg-cream-white">
-            {pickText(COPY.hero.eyebrow, locale)}
-          </p>
+    <main className="w-full bg-valiente-canvas text-valiente-signal">
+      {/* Full-bleed video hero with 64px outlined play circle */}
+      <ValienteVideoHero />
 
-          <h1 className="font-display font-black text-[clamp(4.5rem,18vw,13rem)] leading-[0.84] tracking-[0.02em] uppercase text-carbon select-none">
-            {pickText(COPY.hero.headline, locale)}
-          </h1>
-
-          <div className="flex items-center justify-center text-carbon">
-            <SketchHoodieIcon className="w-16 h-16" />
-          </div>
-
-          <p className="text-base sm:text-lg text-press-black max-w-xl leading-relaxed bg-cream-white/90 px-3 py-1 rounded-[6px]">
-            {pickText(COPY.hero.subhead, locale)}
-          </p>
-
-          <Link
-            href="/shop"
-            className="inline-flex items-center justify-center px-8 py-3.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-base uppercase tracking-wider hover:bg-soft-grey transition-colors"
-          >
-            {pickText(COPY.hero.cta, locale)}
-          </Link>
-        </div>
-      </section>
-
-      {/* How It Works */}
+      {/* How It Works — 120–160px editorial section gap, cardless hairline rules */}
       <section
         id="how-it-works"
-        className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-carbon/15"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-[120px] sm:py-[160px]"
       >
-        <h2 className="font-display font-black text-4xl sm:text-6xl leading-[0.88] tracking-[0.02em] uppercase text-carbon mb-10">
+        <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal mb-14">
           {pickText(COPY.howItWorks.heading, locale)}
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           {COPY.howItWorks.steps.map((step, idx) => {
             const Icon = STEP_ICONS[idx];
             return (
               <div
                 key={step.num}
-                className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 flex flex-col gap-4"
+                className="border-t border-valiente-signal pt-6 flex flex-col gap-4"
               >
-                <div className="flex items-center justify-between text-carbon">
-                  <span className="text-xs px-3 py-1 rounded-[100px] border border-carbon/30 bg-cream-white">
+                <div className="flex items-center justify-between text-valiente-signal">
+                  <span className="text-xs tracking-[0.06em] border border-valiente-signal px-2.5 py-1">
                     {step.num}
                   </span>
-                  <Icon className="w-9 h-9 text-carbon" />
+                  <Icon className="w-8 h-8 text-valiente-signal" />
                 </div>
-                <h3 className="text-xl text-carbon uppercase leading-tight">
+                <h3 className="text-lg sm:text-xl tracking-[-0.02em] text-valiente-signal uppercase leading-tight">
                   {pickText(step.title, locale)}
                 </h3>
-                <p className="text-sm text-press-black leading-relaxed">
+                <p className="text-xs sm:text-sm tracking-[0.02em] text-valiente-signal leading-relaxed">
                   {pickText(step.body, locale)}
                 </p>
               </div>
@@ -154,23 +122,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Past Batches Gallery (swap-ready slots until live DB items load; credits Broke Millionaires) */}
+      {/* Past Batches Gallery — midnight #0a0a0a frames around media, 6 video slots ready */}
       <section
         id="gallery"
-        className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-carbon/15"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-[120px] sm:py-[160px] border-t border-valiente-signal space-y-12"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <h2 className="font-display font-black text-4xl sm:text-6xl leading-[0.88] tracking-[0.02em] uppercase text-carbon">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
             {pickText(COPY.gallery.heading, locale)}
           </h2>
-          <p className="text-sm text-press-black max-w-md">
+          <p className="text-xs sm:text-sm text-valiente-signal max-w-md tracking-[0.02em]">
             {pickText(COPY.gallery.bazaarCredit, locale)}
           </p>
         </div>
 
+        {/* 6 Curated Vertical 9:16 Reel Slots (drop-in ready for assets/videos.zip) */}
+        <div
+          data-testid="gallery-video-slots"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 border-y border-valiente-signal py-6"
+        >
+          {PAST_BATCHES_VIDEO_SLOTS.map((slot, idx) => (
+            <div key={slot.id} className="space-y-1.5">
+              <span className="block text-[11px] tracking-[0.06em] text-valiente-signal">
+                REEL {String(idx + 1).padStart(2, "0")} · {slot.durationLabel}
+              </span>
+              <p className="text-xs tracking-[0.02em] text-valiente-signal leading-snug">
+                {locale === "ar" ? slot.titleAr : slot.titleEn}
+              </p>
+              <span className="block text-[10px] tracking-[0.04em] opacity-80">
+                {slot.available ? "MP4 ACTIVE" : slot.filename}
+              </span>
+            </div>
+          ))}
+        </div>
+
         {gallery.length === 0 ? (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {GALLERY_SLOT_IMAGES.map((src, idx) => {
                 const caption =
                   COPY.gallery.slotCaptions[
@@ -180,52 +168,53 @@ export default function HomePage() {
                   <figure
                     key={src}
                     data-testid={`gallery-slot-${idx + 1}`}
-                    className="bg-soft-grey rounded-[6px] border border-carbon/15 overflow-hidden"
+                    className="space-y-3"
                   >
-                    <div className="relative w-full aspect-[4/5] bg-cream-white border-b border-carbon/15">
-                      <Image
-                        src={src}
-                        alt={pickText(caption, locale)}
-                        fill
-                        unoptimized
-                        className="object-cover object-top"
-                      />
+                    <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal">
+                      <div className="relative w-full aspect-[4/5]">
+                        <Image
+                          src={src}
+                          alt={pickText(caption, locale)}
+                          fill
+                          unoptimized
+                          className="object-cover object-top"
+                        />
+                      </div>
                     </div>
-                    <figcaption className="p-4 text-xs sm:text-sm text-press-black">
+                    <figcaption className="text-xs tracking-[0.02em] text-valiente-signal leading-relaxed">
                       {pickText(caption, locale)}
                     </figcaption>
                   </figure>
                 );
               })}
             </div>
-            <p className="text-xs font-mono text-press-black/75">
+            <p className="text-xs tracking-[0.04em] text-valiente-signal/80">
               {pickText(COPY.gallery.empty, locale)}
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {gallery.map((item, idx) => (
-              <figure
-                key={item.id}
-                className="bg-soft-grey rounded-[6px] border border-carbon/15 overflow-hidden"
-              >
-                <div className="relative w-full aspect-[4/5] bg-cream-white">
-                  <Image
-                    src={
-                      item.image_path ||
-                      GALLERY_SLOT_IMAGES[idx % GALLERY_SLOT_IMAGES.length]
-                    }
-                    alt={
-                      locale === "ar"
-                        ? item.caption_ar || item.caption_en
-                        : item.caption_en
-                    }
-                    fill
-                    unoptimized
-                    className="object-cover object-top"
-                  />
+              <figure key={item.id} className="space-y-3">
+                <div className="bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal">
+                  <div className="relative w-full aspect-[4/5]">
+                    <Image
+                      src={
+                        item.image_path ||
+                        GALLERY_SLOT_IMAGES[idx % GALLERY_SLOT_IMAGES.length]
+                      }
+                      alt={
+                        locale === "ar"
+                          ? item.caption_ar || item.caption_en
+                          : item.caption_en
+                      }
+                      fill
+                      unoptimized
+                      className="object-cover object-top"
+                    />
+                  </div>
                 </div>
-                <figcaption className="p-4 text-xs sm:text-sm text-press-black">
+                <figcaption className="text-xs tracking-[0.02em] text-valiente-signal leading-relaxed">
                   {locale === "ar"
                     ? item.caption_ar || item.caption_en
                     : item.caption_en}
@@ -236,35 +225,35 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Delivery & Production Policy */}
+      {/* Delivery & Production Policy — verbatim text only, cardless hairline dividers */}
       <section
         id="delivery-policy"
-        className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-carbon/15 space-y-8"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-[120px] sm:py-[160px] border-t border-valiente-signal space-y-12"
       >
-        <div className="space-y-4">
-          <h2 className="font-display font-black text-4xl sm:text-6xl leading-[0.88] tracking-[0.02em] uppercase text-carbon">
+        <div className="space-y-6">
+          <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
             {pickText(COPY.deliveryPolicy.heading, locale)}
           </h2>
-          <p className="text-sm sm:text-base text-carbon border-s-2 border-brick-red ps-4">
+          <p className="text-sm sm:text-base text-valiente-signal border-s-2 border-valiente-signal ps-4">
             {pickText(COPY.deliveryPolicy.proofNote, locale)}
           </p>
         </div>
 
-        <ol className="grid grid-cols-1 md:grid-cols-2 gap-6 list-none p-0 m-0">
+        <ol className="grid grid-cols-1 md:grid-cols-2 gap-10 list-none p-0 m-0">
           {COPY.deliveryPolicy.sections.map((section) => (
             <li
               key={section.num}
-              className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 sm:p-8 space-y-3"
+              className="border-t border-valiente-signal pt-6 space-y-3"
             >
               <div className="flex items-center gap-3">
-                <span className="text-xs font-mono px-3 py-1 rounded-[100px] border border-carbon/30 bg-cream-white text-carbon">
+                <span className="text-xs tracking-[0.06em] px-2.5 py-1 border border-valiente-signal text-valiente-signal">
                   {section.num}
                 </span>
-                <h3 className="text-xl text-carbon uppercase">
+                <h3 className="text-xl tracking-[-0.02em] text-valiente-signal uppercase">
                   {pickText(section.title, locale)}
                 </h3>
               </div>
-              <p className="text-sm sm:text-base text-press-black leading-relaxed">
+              <p className="text-xs sm:text-sm text-valiente-signal leading-relaxed tracking-[0.02em]">
                 {pickText(section.body, locale)}
               </p>
             </li>
@@ -275,29 +264,29 @@ export default function HomePage() {
       {/* FAQ */}
       <section
         id="faq"
-        className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-b border-carbon/15"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-[120px] sm:py-[160px] border-t border-valiente-signal"
       >
-        <h2 className="font-display font-black text-4xl sm:text-6xl leading-[0.88] tracking-[0.02em] uppercase text-carbon mb-8">
+        <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal mb-12">
           {pickText(COPY.faq.heading, locale)}
         </h2>
 
         {faqs.length === 0 ? (
-          <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-8">
-            <p className="text-sm text-press-black">
+          <div className="border-t border-valiente-signal pt-6">
+            <p className="text-xs sm:text-sm text-valiente-signal">
               {pickText(COPY.faq.empty, locale)}
             </p>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-8">
             {faqs.map((faq) => (
               <div
                 key={faq.id}
-                className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-2"
+                className="border-t border-valiente-signal pt-6 space-y-2"
               >
-                <h3 className="text-lg text-carbon">
+                <h3 className="text-lg tracking-[-0.02em] text-valiente-signal">
                   {locale === "ar" ? faq.question_ar : faq.question_en}
                 </h3>
-                <p className="text-sm text-press-black leading-relaxed">
+                <p className="text-xs sm:text-sm text-valiente-signal leading-relaxed">
                   {locale === "ar" ? faq.answer_ar : faq.answer_en}
                 </p>
               </div>
@@ -307,17 +296,20 @@ export default function HomePage() {
       </section>
 
       {/* Contact / Start Your Batch */}
-      <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-          <div className="space-y-5">
-            <div className="flex items-center gap-3 text-carbon">
-              <SketchMessageIcon className="w-10 h-10" />
-              <h2 className="font-display font-black text-4xl sm:text-5xl leading-[0.88] tracking-[0.02em] uppercase">
+      <section
+        id="contact"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-[120px] sm:py-[160px] border-t border-valiente-signal"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div className="space-y-6">
+            <div className="flex items-center gap-4 text-valiente-signal">
+              <SketchMessageIcon className="w-10 h-10 shrink-0" />
+              <h2 className="font-display text-4xl sm:text-6xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
                 {pickText(COPY.contact.heading, locale)}
               </h2>
             </div>
 
-            <p className="text-base text-press-black leading-relaxed max-w-md">
+            <p className="text-sm sm:text-base text-valiente-signal leading-relaxed max-w-md">
               {pickText(COPY.contact.subtitle, locale)}
             </p>
 
@@ -326,12 +318,12 @@ export default function HomePage() {
                 href={`https://wa.me/${cleanWa}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-7 py-3 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-sm uppercase tracking-wider hover:bg-soft-grey transition-colors"
+                className="inline-flex items-center justify-center px-7 py-3 border border-valiente-signal text-valiente-signal bg-transparent text-xs tracking-[0.06em] uppercase hover:opacity-75 transition-opacity"
               >
                 {pickText(COPY.contact.whatsappCta, locale)}
               </a>
             ) : (
-              <p className="text-xs px-4 py-2 rounded-[100px] border border-carbon/20 inline-block text-press-black bg-soft-grey">
+              <p className="text-xs px-4 py-2 border border-valiente-signal inline-block text-valiente-signal">
                 {pickText(COPY.contact.whatsappPending, locale)}
               </p>
             )}
@@ -339,12 +331,12 @@ export default function HomePage() {
 
           <form
             onSubmit={handleContactSubmit}
-            className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-4"
+            className="border-t border-valiente-signal pt-6 space-y-5"
           >
             <div>
               <label
                 htmlFor="contact-name"
-                className="block text-xs uppercase tracking-wider text-carbon mb-1.5"
+                className="block text-xs tracking-[0.06em] uppercase text-valiente-signal mb-2"
               >
                 {pickText(COPY.contact.nameLabel, locale)}
               </label>
@@ -354,14 +346,14 @@ export default function HomePage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm"
+                className="w-full px-3.5 py-2.5 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-sm"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-phone"
-                className="block text-xs uppercase tracking-wider text-carbon mb-1.5"
+                className="block text-xs tracking-[0.06em] uppercase text-valiente-signal mb-2"
               >
                 {pickText(COPY.contact.phoneLabel, locale)}
               </label>
@@ -371,14 +363,14 @@ export default function HomePage() {
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm"
+                className="w-full px-3.5 py-2.5 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-sm"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-message"
-                className="block text-xs uppercase tracking-wider text-carbon mb-1.5"
+                className="block text-xs tracking-[0.06em] uppercase text-valiente-signal mb-2"
               >
                 {pickText(COPY.contact.messageLabel, locale)}
               </label>
@@ -388,22 +380,18 @@ export default function HomePage() {
                 required
                 value={messageText}
                 onChange={(e) => setMessageText(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm"
+                className="w-full px-3.5 py-2.5 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-sm"
               />
             </div>
 
             {!configured && (
-              <p className="text-xs text-press-black">
+              <p className="text-xs text-valiente-signal">
                 {pickText(COPY.contact.notConfigured, locale)}
               </p>
             )}
 
             {feedback && (
-              <p
-                className={`text-xs ${
-                  feedback.type === "ok" ? "text-carbon" : "text-brick-red"
-                }`}
-              >
+              <p className="text-xs text-valiente-signal border-s-2 border-valiente-signal ps-3">
                 {feedback.text}
               </p>
             )}
@@ -411,7 +399,7 @@ export default function HomePage() {
             <button
               type="submit"
               disabled={submitting || !configured}
-              className="px-7 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-sm uppercase tracking-wider disabled:opacity-50 cursor-pointer hover:bg-cream-white/70 transition-colors"
+              className="px-7 py-3 border border-valiente-signal text-valiente-signal bg-transparent text-xs tracking-[0.08em] uppercase disabled:opacity-50 cursor-pointer hover:opacity-75 transition-opacity"
             >
               {submitting
                 ? pickText(COPY.contact.sending, locale)

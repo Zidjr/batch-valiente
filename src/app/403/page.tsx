@@ -20,7 +20,7 @@ export default function ForbiddenPage() {
           <p className="text-xs uppercase tracking-widest text-brick-red">
             Access Denied
           </p>
-          <h1 className="font-display font-black text-4xl sm:text-5xl leading-[0.88] tracking-[0.02em] uppercase text-carbon">
+          <h1 className="font-display text-4xl sm:text-5xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
             403 — Forbidden
           </h1>
           <p className="text-sm text-press-black leading-relaxed">

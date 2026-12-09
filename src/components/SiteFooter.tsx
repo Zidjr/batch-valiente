@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { COPY, pickText } from "@/lib/i18n/copy";
@@ -9,65 +8,47 @@ export function SiteFooter() {
   const { locale } = useLocale();
 
   return (
-    <footer className="w-full bg-carbon text-cream-white border-t border-carbon">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2.5">
-            <Image
-              src="/brand/batch-symbol-reversed.svg"
-              alt=""
-              width={26}
-              height={26}
-              loading="eager"
-              className="w-6 h-6"
-            />
-            <span className="font-display font-black text-2xl tracking-[0.02em] uppercase leading-none">
-              BATCH
-            </span>
-          </div>
-          <p className="text-sm text-soft-grey/80 max-w-md">
+    <footer className="w-full bg-valiente-canvas text-valiente-signal border-t border-valiente-signal">
+      <div className="w-full px-4 sm:px-8 py-16 sm:py-20 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-10">
+        <div className="space-y-3">
+          <span className="block font-display text-3xl sm:text-4xl tracking-[-0.04em] uppercase leading-none text-valiente-signal">
+            BATCH
+          </span>
+          <p className="text-xs sm:text-sm text-valiente-signal max-w-md tracking-[0.02em] leading-relaxed">
             {pickText(COPY.footer.tagline, locale)}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 text-sm uppercase tracking-wide">
-          <Link href="/shop" className="hover:text-brick-red transition-colors">
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center gap-6 text-xs tracking-[0.06em] uppercase text-valiente-signal"
+        >
+          <Link href="/shop" className="hover:underline underline-offset-4">
             {pickText(COPY.nav.shop, locale)}
           </Link>
-          <Link href="/order" className="hover:text-brick-red transition-colors">
+          <Link href="/order" className="hover:underline underline-offset-4">
             {pickText(COPY.nav.order, locale)}
           </Link>
-          <Link href="/sizes" className="hover:text-brick-red transition-colors">
+          <Link href="/sizes" className="hover:underline underline-offset-4">
             {pickText(COPY.nav.sizes, locale)}
           </Link>
-          <Link href="/track" className="hover:text-brick-red transition-colors">
+          <Link href="/track" className="hover:underline underline-offset-4">
             {pickText(COPY.nav.track, locale)}
           </Link>
           <Link
             href="/size-guide"
-            className="hover:text-brick-red transition-colors"
+            className="hover:underline underline-offset-4"
           >
             {pickText(COPY.nav.sizeGuide, locale)}
           </Link>
           <Link
             href="/#contact"
-            className="hover:text-brick-red transition-colors"
+            className="hover:underline underline-offset-4"
           >
             {pickText(COPY.nav.contact, locale)}
           </Link>
-        </div>
+        </nav>
       </div>
-
-      <div
-        aria-label="Batch architectural pattern"
-        className="w-full h-32 border-t border-carbon/25 bg-cream-white"
-        style={{
-          backgroundImage: "url('/brand/pattern-swiss-batch.svg')",
-          backgroundRepeat: "repeat",
-          backgroundSize: "256px 256px",
-          backgroundPosition: "center top",
-        }}
-      />
     </footer>
   );
 }

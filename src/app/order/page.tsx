@@ -133,7 +133,7 @@ function OrderFormContent() {
     return (
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6">
         <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-8 space-y-5">
-          <h1 className="font-display font-black text-4xl sm:text-5xl leading-[0.88] tracking-[0.02em] uppercase text-carbon">
+          <h1 className="font-display text-4xl sm:text-5xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
             {pickText(COPY.order.createdTitle, locale)}
           </h1>
 
@@ -144,7 +144,7 @@ function OrderFormContent() {
               </p>
               <p
                 data-testid="created-order-code"
-                className="text-2xl text-carbon font-display font-black"
+                className="text-2xl text-valiente-signal font-display tracking-[-0.04em]"
               >
                 {createdOrder.code}
               </p>
@@ -192,7 +192,7 @@ function OrderFormContent() {
       <div className="border-b border-carbon/15 pb-6 space-y-2">
         <div className="flex items-center gap-3 text-carbon">
           <SketchUploadIcon className="w-8 h-8" />
-          <h1 className="font-display font-black text-4xl sm:text-6xl leading-[0.88] tracking-[0.02em] uppercase">
+          <h1 className="font-display text-4xl sm:text-6xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
             {pickText(COPY.order.heading, locale)}
           </h1>
         </div>

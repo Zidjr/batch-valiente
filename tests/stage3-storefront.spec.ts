@@ -153,7 +153,8 @@ test.describe("Stage 3: Bilingual Storefront & Flying Papers UI", () => {
     for (const src of gallerySrcs) {
       expect(src).toMatch(/\.jpg$/);
     }
-    const policyText = await page.locator("#delivery-policy").innerText();
+    await expect(page.getByTestId("gallery-video-slots")).toBeVisible();
+    const policyText = (await page.locator("#delivery-policy").textContent()) ?? "";
     expect(policyText).toContain("DELIVERY & PRODUCTION POLICY");
     expect(policyText).toContain(
       "Production starts only after the customer approves the design proof."
@@ -228,7 +229,7 @@ test.describe("Stage 3: Bilingual Storefront & Flying Papers UI", () => {
         .map((img) => img.src);
     });
     expect(sizeGuideBroken).toEqual([]);
-    const mainText = await page.locator("main").innerText();
+    const mainText = (await page.locator("main").textContent()) ?? "";
     // Zip-ups
     expect(mainText).toContain("65");
     expect(mainText).toContain("73");

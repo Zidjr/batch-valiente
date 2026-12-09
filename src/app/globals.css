@@ -1,21 +1,73 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-brick-red: #e82c2a;
-  --color-carbon: #121212;
-  --color-press-black: #212529;
-  --color-soft-grey: #f2f2f2;
-  --color-cream-white: #ffffff;
+  --color-valiente-canvas: #e7a196;
+  --color-valiente-signal: #ff1a00;
+  --color-valiente-midnight: #0a0a0a;
 
-  --radius-card: 6px;
-  --radius-pill: 100px;
+  /* Remap legacy semantic tokens so all secondary routes inherit the Valiente system */
+  --color-brick-red: #ff1a00;
+  --color-carbon: #ff1a00;
+  --color-press-black: #ff1a00;
+  --color-soft-grey: #e7a196;
+  --color-cream-white: #e7a196;
 
-  --font-display: var(--font-obviously), "Anton", "Geeza Pro", "Arial", sans-serif;
-  --font-sans: "Anton", "Geeza Pro", "Arial", sans-serif;
-  --font-mono: "Anton", "Geeza Pro", "Arial", sans-serif;
+  --radius-card: 0px;
+  --radius-pill: 0px;
+
+  --font-hero: "Inter", "Geeza Pro", "Arial", sans-serif;
+  --font-display: "Space Grotesk", "Geeza Pro", "Arial", sans-serif;
+  --font-sans: "Space Grotesk", "Geeza Pro", "Arial", sans-serif;
+  --font-mono: "Space Grotesk", "Geeza Pro", "Arial", sans-serif;
 }
 
-body {
-  background-color: var(--color-cream-white);
-  color: var(--color-press-black);
+@layer base {
+  html,
+  body {
+    background-color: #e7a196;
+    color: #ff1a00;
+    font-family: "Space Grotesk", "Geeza Pro", "Arial", sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  input,
+  textarea,
+  select {
+    background-color: #e7a196;
+    color: #ff1a00;
+    border-color: #ff1a00;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(255, 26, 0, 0.55);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  font-weight: 400 !important;
+}
+
+*:not(.valiente-play-circle),
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+.font-hero-statement {
+  font-family: "Inter", "Geeza Pro", "Arial", sans-serif;
+  font-weight: 400 !important;
+  letter-spacing: -0.045em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+
+.valiente-play-circle {
+  border-radius: 9999px !important;
+  width: 64px;
+  height: 64px;
 }

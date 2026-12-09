@@ -16,7 +16,8 @@ export function ProductPhotoCarousel({
   testIdPrefix,
   showThumbnails = false,
 }: ProductPhotoCarouselProps) {
-  const safeImages = images.length > 0 ? images : ["/images/products/default-garment.svg"];
+  const safeImages =
+    images.length > 0 ? images : ["/images/products/default-garment.svg"];
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const skipScrollSyncUntilRef = useRef(0);
@@ -52,7 +53,8 @@ export function ProductPhotoCarousel({
 
   return (
     <div className="space-y-3 w-full">
-      <div className="relative w-full aspect-[4/5] bg-cream-white overflow-hidden">
+      {/* Midnight #0a0a0a strictly as a frame around media */}
+      <div className="relative w-full aspect-[4/5] bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal overflow-hidden">
         <div
           ref={trackRef}
           dir="ltr"
@@ -82,7 +84,7 @@ export function ProductPhotoCarousel({
           <>
             <span
               data-testid={testIdPrefix ? `${testIdPrefix}-counter` : undefined}
-              className="absolute top-3 end-3 px-2.5 py-1 rounded-[100px] border border-carbon/30 bg-cream-white/95 text-[11px] font-mono uppercase text-carbon pointer-events-none"
+              className="absolute top-4 end-4 px-2.5 py-1 border border-valiente-signal bg-valiente-canvas text-[11px] uppercase text-valiente-signal pointer-events-none"
             >
               {currentIdx + 1} / {safeImages.length}
             </span>
@@ -92,7 +94,7 @@ export function ProductPhotoCarousel({
               aria-label="Previous photo"
               data-testid={testIdPrefix ? `${testIdPrefix}-prev` : undefined}
               onClick={() => goTo(currentIdx - 1)}
-              className="hidden sm:inline-flex items-center justify-center absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-[100px] border border-carbon bg-cream-white/95 text-carbon hover:border-brick-red hover:text-brick-red transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center absolute left-4 top-1/2 -translate-y-1/2 w-8 h-8 border border-valiente-signal bg-valiente-canvas text-valiente-signal hover:opacity-75 transition-opacity cursor-pointer"
             >
               <svg
                 width="14"
@@ -100,9 +102,7 @@ export function ProductPhotoCarousel({
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                strokeWidth="1.75"
                 aria-hidden="true"
               >
                 <polyline points="15 18 9 12 15 6" />
@@ -114,7 +114,7 @@ export function ProductPhotoCarousel({
               aria-label="Next photo"
               data-testid={testIdPrefix ? `${testIdPrefix}-next` : undefined}
               onClick={() => goTo(currentIdx + 1)}
-              className="hidden sm:inline-flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-[100px] border border-carbon bg-cream-white/95 text-carbon hover:border-brick-red hover:text-brick-red transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 border border-valiente-signal bg-valiente-canvas text-valiente-signal hover:opacity-75 transition-opacity cursor-pointer"
             >
               <svg
                 width="14"
@@ -122,16 +122,14 @@ export function ProductPhotoCarousel({
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                strokeWidth="1.75"
                 aria-hidden="true"
               >
                 <polyline points="9 18 15 12 9 6" />
               </svg>
             </button>
 
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-[100px] border border-carbon/20 bg-cream-white/90">
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 border border-valiente-signal bg-valiente-canvas">
               {safeImages.map((src, idx) => (
                 <button
                   key={`${src}-dot-${idx}`}
@@ -142,10 +140,10 @@ export function ProductPhotoCarousel({
                     testIdPrefix ? `${testIdPrefix}-dot-${idx}` : undefined
                   }
                   onClick={() => goTo(idx)}
-                  className={`w-2.5 h-2.5 rounded-[100px] cursor-pointer transition-colors ${
+                  className={`w-2.5 h-2.5 border border-valiente-signal cursor-pointer transition-opacity ${
                     idx === currentIdx
-                      ? "bg-brick-red"
-                      : "bg-carbon/30 hover:bg-carbon/60"
+                      ? "bg-valiente-signal"
+                      : "bg-transparent opacity-60 hover:opacity-100"
                   }`}
                 />
               ))}
@@ -165,19 +163,21 @@ export function ProductPhotoCarousel({
               type="button"
               onClick={() => goTo(idx)}
               aria-label={`${alt} ${idx + 1}`}
-              className={`relative w-16 h-20 rounded-[6px] overflow-hidden cursor-pointer border-2 transition-colors ${
+              className={`relative w-16 h-20 overflow-hidden cursor-pointer bg-valiente-midnight p-1 border transition-opacity ${
                 idx === currentIdx
-                  ? "border-brick-red"
-                  : "border-carbon/20 hover:border-carbon"
+                  ? "border-valiente-signal opacity-100"
+                  : "border-valiente-signal/40 opacity-65 hover:opacity-100"
               }`}
             >
-              <Image
-                src={imgSrc}
-                alt={`${alt} thumbnail ${idx + 1}`}
-                fill
-                unoptimized
-                className="object-cover object-top"
-              />
+              <div className="relative w-full h-full">
+                <Image
+                  src={imgSrc}
+                  alt={`${alt} thumbnail ${idx + 1}`}
+                  fill
+                  unoptimized
+                  className="object-cover object-top"
+                />
+              </div>
             </button>
           ))}
         </div>

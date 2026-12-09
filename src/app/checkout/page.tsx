@@ -109,7 +109,7 @@ function CheckoutContent() {
         </span>
         <div className="flex items-center gap-3 text-carbon">
           <SketchUploadIcon className="w-8 h-8" />
-          <h1 className="font-display font-black text-4xl sm:text-6xl leading-[0.88] tracking-[0.02em] uppercase">
+          <h1 className="font-display text-4xl sm:text-6xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
             {pickText(COPY.checkout.heading, locale)}
           </h1>
         </div>

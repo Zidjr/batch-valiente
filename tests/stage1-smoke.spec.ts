@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("home page returns 200, renders Obviously BATCH wordmark, Anton body font, patterns, and folded-stack icons", async ({
+test("Valiente home page returns 200, uses free Inter + Space Grotesk weight 400 uppercase, #e7a196 canvas, #ff1a00 ink, 64px play circle, zero rounded cards", async ({
   page,
   request,
 }) => {
@@ -16,6 +16,7 @@ test("home page returns 200, renders Obviously BATCH wordmark, Anton body font, 
     pageErrors.push(err.message);
   });
 
+  await page.setViewportSize({ width: 1280, height: 800 });
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
 
@@ -25,22 +26,68 @@ test("home page returns 200, renders Obviously BATCH wordmark, Anton body font, 
     page.locator('img[src*="batch-logo-primary.svg"]')
   ).toHaveCount(0);
 
+  const playButton = page.getByTestId("valiente-hero-play");
+  await expect(playButton).toBeVisible();
+
   await page.evaluate(() => document.fonts.ready);
 
-  const fontCheck = await heading.evaluate((el) => {
-    const h1Family = getComputedStyle(el).fontFamily;
-    const bodyFamily = getComputedStyle(document.body).fontFamily;
+  const styleCheck = await heading.evaluate((el) => {
+    const h1Style = getComputedStyle(el);
+    const bodyStyle = getComputedStyle(document.body);
+    const playEl = document.querySelector(
+      '[data-testid="valiente-hero-play"]'
+    ) as HTMLElement | null;
+    const playStyle = playEl ? getComputedStyle(playEl) : null;
+    const toggleEl = document.querySelector(
+      '[data-testid="lang-toggle"]'
+    ) as HTMLElement | null;
+    const toggleStyle = toggleEl ? getComputedStyle(toggleEl) : null;
     const loadedFamilies = Array.from(document.fonts)
       .filter((f) => f.status === "loaded")
       .map((f) => f.family);
-    return { h1Family, bodyFamily, loadedFamilies };
+
+    return {
+      h1Family: h1Style.fontFamily,
+      h1Weight: h1Style.fontWeight,
+      h1Transform: h1Style.textTransform,
+      h1SizePx: parseFloat(h1Style.fontSize),
+      bodyFamily: bodyStyle.fontFamily,
+      bodyWeight: bodyStyle.fontWeight,
+      bodyTransform: bodyStyle.textTransform,
+      bodyBg: bodyStyle.backgroundColor,
+      bodyColor: bodyStyle.color,
+      playWidth: playEl ? playEl.getBoundingClientRect().width : 0,
+      playHeight: playEl ? playEl.getBoundingClientRect().height : 0,
+      playRadius: playStyle ? playStyle.borderRadius : "",
+      playBorderColor: playStyle ? playStyle.borderColor : "",
+      toggleRadius: toggleStyle ? toggleStyle.borderRadius : "",
+      loadedFamilies,
+    };
   });
 
-  expect(fontCheck.h1Family.toLowerCase()).toContain("obviously");
-  expect(fontCheck.bodyFamily).toContain("Anton");
-  expect(
-    fontCheck.loadedFamilies.some((f) => f.toLowerCase().includes("obviously"))
-  ).toBe(true);
+  expect(styleCheck.h1Family.toLowerCase()).toContain("inter");
+  expect(styleCheck.h1Weight).toBe("400");
+  expect(styleCheck.h1Transform).toBe("uppercase");
+  expect(styleCheck.h1SizePx).toBeGreaterThanOrEqual(128);
+  expect(styleCheck.h1SizePx).toBeLessThanOrEqual(245);
+
+  expect(styleCheck.bodyFamily).toContain("Space Grotesk");
+  expect(styleCheck.bodyWeight).toBe("400");
+  expect(styleCheck.bodyTransform).toBe("uppercase");
+  expect(styleCheck.bodyBg).toBe("rgb(231, 161, 150)");
+  expect(styleCheck.bodyColor).toBe("rgb(255, 26, 0)");
+
+  expect(Math.round(styleCheck.playWidth)).toBe(64);
+  expect(Math.round(styleCheck.playHeight)).toBe(64);
+  expect(styleCheck.playRadius).toBe("9999px");
+  expect(styleCheck.playBorderColor).toBe("rgb(255, 26, 0)");
+  expect(styleCheck.toggleRadius).toBe("0px");
+
+  // Confirm play button cycles reel slots cleanly
+  const initialStatus = await page.getByTestId("hero-reel-status").textContent();
+  await playButton.click();
+  const nextStatus = await page.getByTestId("hero-reel-status").textContent();
+  expect(nextStatus).not.toBe(initialStatus);
 
   await expect(page.locator('link[rel="icon"][href="/icon.svg"]')).toHaveCount(
     1
@@ -60,17 +107,11 @@ test("home page returns 200, renders Obviously BATCH wordmark, Anton body font, 
     "/android-chrome-192x192.png",
     "/android-chrome-512x512.png",
     "/site.webmanifest",
-    "/brand/pattern-swiss-grid.svg",
-    "/brand/pattern-swiss-batch.svg",
   ];
   for (const assetPath of assetPaths) {
     const res = await request.get(assetPath);
     expect(res.status(), `Expected 200 for ${assetPath}`).toBe(200);
   }
-
-  const iconSvgBody = await (await request.get("/icon.svg")).text();
-  expect(iconSvgBody).toContain("#121212");
-  expect(iconSvgBody).toContain("#e82c2a");
 
   const hasHorizontalOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth
