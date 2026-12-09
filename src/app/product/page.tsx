@@ -6,7 +6,6 @@ import { useSearchParams } from "next/navigation";
 import { ProductPhotoCarousel } from "@/components/ProductPhotoCarousel";
 import { SketchRulerIcon } from "@/components/SketchIcons";
 import { resolveProductGallery } from "@/lib/images/slots";
-import { getProductVideoSlot } from "@/lib/videos/slots";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { COPY, pickText } from "@/lib/i18n/copy";
 import { fetchProductBySlug } from "@/lib/supabase/storefront";
@@ -84,7 +83,6 @@ function ProductDetailContent() {
   const description =
     locale === "ar" ? product.description_ar : product.description_en;
   const gallery = resolveProductGallery(product.slug, product.image_paths);
-  const videoSlot = getProductVideoSlot(product.slug);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-8 py-[120px] sm:py-[160px] space-y-12">
@@ -103,26 +101,6 @@ function ProductDetailContent() {
             testIdPrefix="product-carousel"
             showThumbnails
           />
-
-          {videoSlot && videoSlot.available && videoSlot.videoSrc && (
-            <div className="bg-valiente-midnight p-3 border border-valiente-signal space-y-3">
-              <div className="flex items-center justify-between text-[11px] tracking-[0.06em] text-valiente-signal">
-                <span>
-                  {locale === "ar" ? videoSlot.titleAr : videoSlot.titleEn}
-                </span>
-                <span>{videoSlot.durationLabel}</span>
-              </div>
-              <video
-                src={videoSlot.videoSrc}
-                poster={videoSlot.posterSrc}
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full aspect-[9/16] max-h-[420px] object-cover"
-              />
-            </div>
-          )}
         </div>
 
         <div className="space-y-8">

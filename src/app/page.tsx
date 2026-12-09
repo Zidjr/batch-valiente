@@ -12,7 +12,6 @@ import {
 import { ValienteVideoHero } from "@/components/ValienteVideoHero";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { CURATED_GALLERY_BATCH_IMAGES } from "@/lib/images/slots";
-import { PAST_BATCHES_VIDEO_SLOTS } from "@/lib/videos/slots";
 import { COPY, pickText } from "@/lib/i18n/copy";
 import {
   fetchStorefrontExtras,
@@ -81,13 +80,10 @@ export default function HomePage() {
   }
 
   const cleanWa = whatsappNumber.replace(/[^0-9]/g, "");
-  const lookbookVideoSlots = PAST_BATCHES_VIDEO_SLOTS.filter(
-    (slot) => slot.available && Boolean(slot.videoSrc) && slot.id !== "first-drop"
-  );
 
   return (
     <main className="w-full bg-valiente-canvas text-valiente-signal">
-      {/* Full-bleed video hero with 64px outlined play circle */}
+      {/* Full-bleed single-video hero */}
       <ValienteVideoHero />
 
       {/* How It Works — 120–160px editorial section gap, cardless hairline rules */}
@@ -125,7 +121,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Past Batches Gallery — midnight #0a0a0a frames around media, 6 video slots ready */}
+      {/* Past Batches Gallery — midnight #0a0a0a frames around media */}
       <section
         id="gallery"
         className="w-full max-w-7xl mx-auto px-4 sm:px-8 py-[120px] sm:py-[160px] border-t border-valiente-signal space-y-12"
@@ -138,34 +134,6 @@ export default function HomePage() {
             {pickText(COPY.gallery.bazaarCredit, locale)}
           </p>
         </div>
-
-        {/* Lookbook videos — only rendered for MP4 files actually present in repo */}
-        {lookbookVideoSlots.length > 0 && (
-          <div
-            data-testid="gallery-video-slots"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 border-y border-valiente-signal py-8"
-          >
-            {lookbookVideoSlots.map((slot) => (
-              <div key={slot.id} className="space-y-3">
-                <div className="bg-valiente-midnight p-2 border border-valiente-signal">
-                  <video
-                    src={slot.videoSrc ?? undefined}
-                    poster={slot.posterSrc}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="w-full aspect-[9/16] object-cover"
-                  />
-                </div>
-                <p className="text-xs tracking-[0.04em] text-valiente-signal">
-                  {locale === "ar" ? slot.titleAr : slot.titleEn} ·{" "}
-                  {slot.durationLabel}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
 
         {gallery.length === 0 ? (
           <div className="space-y-6">

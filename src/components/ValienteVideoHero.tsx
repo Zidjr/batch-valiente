@@ -6,6 +6,7 @@ import { useLocale } from "@/lib/i18n/LocaleContext";
 import { COPY, pickText } from "@/lib/i18n/copy";
 
 const HERO_VIDEO_SRC = "/videos/first-drop.mp4";
+const HERO_POSTER_SRC = "/videos/first-drop-poster.jpg";
 
 export function ValienteVideoHero() {
   const { locale } = useLocale();
@@ -34,12 +35,13 @@ export function ValienteVideoHero() {
       aria-label="Hero showcase"
       className="relative w-full min-h-[84vh] sm:min-h-[90vh] bg-valiente-midnight border-b border-valiente-signal flex flex-col justify-between overflow-hidden"
     >
-      {/* Full-bleed midnight-framed single autoplaying video canvas (first-drop.mp4) */}
-      <div className="absolute inset-0 bg-valiente-midnight">
+      {/* Full-bleed single autoplaying video canvas (first-drop.mp4; active center band scaled to eliminate baked-in letterbox bars) */}
+      <div className="absolute inset-0 bg-valiente-midnight overflow-hidden">
         <video
           ref={videoRef}
           data-testid="valiente-hero-video"
           src={HERO_VIDEO_SRC}
+          poster={HERO_POSTER_SRC}
           autoPlay
           muted
           loop
@@ -48,7 +50,7 @@ export function ValienteVideoHero() {
           controls={false}
           disablePictureInPicture
           aria-hidden="true"
-          className="w-full h-full object-cover object-center pointer-events-none"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[322%] max-w-none object-cover object-center pointer-events-none"
         />
         <div
           aria-hidden="true"

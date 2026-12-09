@@ -145,7 +145,9 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
   });
 
   expect(videoCheck.src).toMatch(/\/videos\/first-drop\.mp4$/);
-  expect(videoCheck.poster).toBeNull();
+  expect(videoCheck.poster).toBe("/videos/first-drop-poster.jpg");
+  expect(videoCheck.poster).not.toContain("batch-01");
+  expect(videoCheck.poster).not.toContain("/gallery/");
   expect(videoCheck.controls).toBe(false);
   expect(videoCheck.muted).toBe(true);
   expect(videoCheck.loop).toBe(true);
@@ -162,7 +164,29 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
   expect(videoRes.status()).toBe(200);
   expect(videoRes.headers()["content-type"] ?? "").toContain("video/mp4");
   const videoBody = await videoRes.body();
-  expect(videoBody.byteLength).toBeGreaterThan(500_000);
+  expect(videoBody.byteLength).toBe(1_044_840);
+
+  const posterRes = await request.get("/videos/first-drop-poster.jpg");
+  expect(posterRes.status()).toBe(200);
+  expect(posterRes.headers()["content-type"] ?? "").toContain("image/jpeg");
+
+  // Confirm mobile viewport (390x844) has zero overflow and scales active video band past hero height (zero black bars)
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileCheck = await heroSection.evaluate((sec) => {
+    const video = sec.querySelector("video") as HTMLVideoElement | null;
+    const secRect = sec.getBoundingClientRect();
+    const vidRect = video ? video.getBoundingClientRect() : null;
+    return {
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+      secHeight: secRect.height,
+      vidHeight: vidRect ? vidRect.height : 0,
+    };
+  });
+  expect(mobileCheck.overflow).toBe(false);
+  expect(mobileCheck.vidHeight).toBeGreaterThanOrEqual(
+    mobileCheck.secHeight * 3.1
+  );
+  await page.setViewportSize({ width: 1280, height: 800 });
 
   await expect(page.locator('link[rel="icon"][href="/icon.svg"]')).toHaveCount(
     1

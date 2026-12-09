@@ -4,10 +4,9 @@
   "version": "0.1.0",
   "scripts": {
     "sync:images": "node scripts/sync-images.mjs",
-    "sync:videos": "node scripts/sync-videos.mjs",
-    "predev": "node scripts/sync-images.mjs && node scripts/sync-videos.mjs",
+    "predev": "node scripts/sync-images.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/sync-images.mjs && node scripts/sync-videos.mjs",
+    "prebuild": "node scripts/sync-images.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
