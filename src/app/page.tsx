@@ -13,6 +13,7 @@ import { ValienteVideoHero } from "@/components/ValienteVideoHero";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { CURATED_GALLERY_BATCH_IMAGES } from "@/lib/images/slots";
 import { COPY, pickText } from "@/lib/i18n/copy";
+import { buildWhatsAppUrl, OWNER_WHATSAPP_DISPLAY } from "@/lib/contact";
 import {
   fetchStorefrontExtras,
   sendContactMessage,
@@ -79,7 +80,8 @@ export default function HomePage() {
     }
   }
 
-  const cleanWa = whatsappNumber.replace(/[^0-9]/g, "");
+  const waUrl = buildWhatsAppUrl(whatsappNumber);
+  const waDisplay = whatsappNumber.trim() || OWNER_WHATSAPP_DISPLAY;
 
   return (
     <main className="w-full bg-valiente-canvas text-valiente-signal">
@@ -306,20 +308,22 @@ export default function HomePage() {
               {pickText(COPY.contact.subtitle, locale)}
             </p>
 
-            {cleanWa ? (
+            <div className="space-y-3">
               <a
-                href={`https://wa.me/${cleanWa}`}
+                href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-7 py-3 border border-valiente-signal text-valiente-signal bg-transparent text-xs tracking-[0.06em] uppercase hover:opacity-75 transition-opacity"
+                data-testid="whatsapp-direct-cta"
+                className="inline-flex items-center justify-center px-7 py-3.5 border border-valiente-signal bg-valiente-signal text-valiente-canvas text-xs tracking-[0.08em] uppercase hover:opacity-85 transition-opacity"
               >
-                {pickText(COPY.contact.whatsappCta, locale)}
+                {pickText(COPY.contact.whatsappCta, locale)} · {waDisplay}
               </a>
-            ) : (
-              <p className="text-xs px-4 py-2 border border-valiente-signal inline-block text-valiente-signal">
-                {pickText(COPY.contact.whatsappPending, locale)}
+              <p className="text-[11px] tracking-[0.04em] text-valiente-signal/85">
+                {locale === "ar"
+                  ? "راسل المالك مباشرة على واتساب — بدون نموذج"
+                  : "Message the owner directly on WhatsApp — no form required"}
               </p>
-            )}
+            </div>
           </div>
 
           <form

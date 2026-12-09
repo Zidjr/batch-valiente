@@ -57,19 +57,25 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="w-full flex-1 bg-cream-white">
-      <div className="max-w-md mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-6">
-        <div className="space-y-2 border-b border-carbon/15 pb-5">
-          <p className="text-xs uppercase tracking-widest text-press-black">
-            Batch Control Room
+    <main className="w-full flex-1 bg-valiente-canvas text-valiente-signal">
+      <div className="max-w-lg mx-auto px-4 sm:px-8 py-[100px] sm:py-[140px] space-y-10">
+        <div className="space-y-4 border-b border-valiente-signal pb-6">
+          <span
+            data-testid="admin-login-wordmark"
+            className="block font-brand-wordmark text-3xl sm:text-4xl leading-none text-valiente-signal"
+          >
+            BATCH
+          </span>
+          <p className="text-xs uppercase tracking-[0.08em] text-valiente-signal">
+            Batch Control Room · RLS Protected
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
+          <h1 className="font-display text-4xl sm:text-6xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
             Admin Sign In
           </h1>
         </div>
 
         {!configured && (
-          <div className="bg-soft-grey rounded-[6px] border border-carbon/20 p-4 text-xs text-press-black leading-relaxed">
+          <div className="border border-valiente-signal p-4 text-xs text-valiente-signal leading-relaxed">
             Supabase is running with placeholder environment values. Connect the
             owner&apos;s Supabase project URL and anon key to enable live admin
             sign-in.
@@ -78,12 +84,12 @@ export default function AdminLoginPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-4"
+          className="border-t border-valiente-signal pt-6 space-y-6"
         >
           <div>
             <label
               htmlFor="admin-email"
-              className="block text-xs uppercase tracking-wider text-carbon mb-1.5"
+              className="block text-xs uppercase tracking-[0.06em] text-valiente-signal mb-2"
             >
               Owner Email
             </label>
@@ -94,14 +100,14 @@ export default function AdminLoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm"
+              className="w-full px-3.5 py-2.5 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-sm"
             />
           </div>
 
           <div>
             <label
               htmlFor="admin-password"
-              className="block text-xs uppercase tracking-wider text-carbon mb-1.5"
+              className="block text-xs uppercase tracking-[0.06em] text-valiente-signal mb-2"
             >
               Password
             </label>
@@ -112,28 +118,31 @@ export default function AdminLoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm"
+              className="w-full px-3.5 py-2.5 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-sm"
             />
           </div>
 
           {error && (
-            <p role="alert" className="text-xs text-brick-red">
+            <p
+              role="alert"
+              className="text-xs text-valiente-signal border-s-2 border-valiente-signal ps-3"
+            >
               {error}
             </p>
           )}
 
-          <div className="flex items-center justify-between gap-4 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
             <button
               type="submit"
               disabled={submitting || !configured}
-              className="px-7 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-sm uppercase tracking-wider disabled:opacity-50 cursor-pointer hover:bg-cream-white/70 transition-colors"
+              className="px-7 py-3 border border-valiente-signal bg-valiente-signal text-valiente-canvas text-xs uppercase tracking-[0.08em] disabled:opacity-50 cursor-pointer hover:opacity-85 transition-opacity"
             >
               {submitting ? "Signing in..." : "Sign In"}
             </button>
 
             <Link
               href="/shop"
-              className="text-xs uppercase tracking-wider text-press-black hover:text-brick-red"
+              className="text-xs uppercase tracking-[0.06em] text-valiente-signal hover:underline underline-offset-4"
             >
               Back to Shop
             </Link>

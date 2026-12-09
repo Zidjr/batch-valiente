@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { COPY, pickText } from "@/lib/i18n/copy";
+import { buildWhatsAppUrl, OWNER_WHATSAPP_DISPLAY } from "@/lib/contact";
 
 export function SiteFooter() {
   const { locale } = useLocale();
@@ -50,6 +51,17 @@ export function SiteFooter() {
           >
             {pickText(COPY.nav.contact, locale)}
           </Link>
+          <a
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="footer-whatsapp-cta"
+            className="px-3.5 py-1.5 border border-valiente-signal bg-valiente-signal text-valiente-canvas hover:opacity-85 transition-opacity"
+          >
+            {locale === "ar"
+              ? `واتساب · ${OWNER_WHATSAPP_DISPLAY}`
+              : `WHATSAPP · ${OWNER_WHATSAPP_DISPLAY}`}
+          </a>
         </nav>
       </div>
     </footer>

@@ -170,6 +170,14 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
   expect(posterRes.status()).toBe(200);
   expect(posterRes.headers()["content-type"] ?? "").toContain("image/jpeg");
 
+  // Confirm direct owner WhatsApp button (+20 122 269 6632) works with no form required
+  const waDirect = page.getByTestId("whatsapp-direct-cta");
+  await expect(waDirect).toBeVisible();
+  await expect(waDirect).toHaveAttribute("href", "https://wa.me/201222696632");
+  const waFooter = page.getByTestId("footer-whatsapp-cta");
+  await expect(waFooter).toBeVisible();
+  await expect(waFooter).toHaveAttribute("href", "https://wa.me/201222696632");
+
   // Confirm mobile viewport (390x844) has zero overflow and scales active video band past hero height (zero black bars)
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileCheck = await heroSection.evaluate((sec) => {

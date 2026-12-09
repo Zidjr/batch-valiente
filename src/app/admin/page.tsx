@@ -18,7 +18,7 @@ import {
 } from "@/lib/supabase/proofs";
 import type { OrderStatus } from "@/types/database";
 
-type AdminTab = "orders" | "products" | "messages" | "content" | "settings";
+type AdminTab = "orders" | "products" | "content" | "messages" | "settings";
 
 function AdminControlRoom({
   email,
@@ -106,6 +106,12 @@ function AdminControlRoom({
   const paidRevenueEgp = orders
     .filter((o) => o.paid_status === "paid")
     .reduce((sum, o) => sum + Number(o.total_egp || 0), 0);
+  const newRequestsCount = orders.filter((o) => o.status === "new").length;
+  const workingOnCount = orders.filter((o) =>
+    ["new", "proof_sent", "approved", "in_production", "ready"].includes(
+      o.status
+    )
+  ).length;
   const awaitingCount = orders.filter(
     (o) => o.paid_status === "awaiting_verification"
   ).length;
@@ -114,19 +120,22 @@ function AdminControlRoom({
   ).length;
 
   return (
-    <main className="w-full flex-1 bg-cream-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-carbon/15 pb-6">
-          <div className="space-y-1">
-            <p className="text-xs uppercase tracking-widest text-press-black">
-              Server-Verified Admin Session
+    <main className="w-full flex-1 bg-valiente-canvas text-valiente-signal">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-valiente-signal pb-8">
+          <div className="space-y-2">
+            <span className="block font-brand-wordmark text-2xl sm:text-3xl leading-none text-valiente-signal">
+              BATCH
+            </span>
+            <p className="text-[11px] uppercase tracking-[0.08em] text-valiente-signal">
+              Server-Verified Admin Session · Postgres RLS Active
             </p>
             <h1 className="font-display text-4xl sm:text-6xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
               Admin Control Room
             </h1>
             <p
               data-testid="admin-verified-email"
-              className="text-xs text-press-black"
+              className="text-xs text-valiente-signal/85"
             >
               Signed in as {email}
             </p>
@@ -136,42 +145,64 @@ function AdminControlRoom({
             type="button"
             data-testid="admin-signout"
             onClick={onSignOut}
-            className="px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-soft-grey self-start sm:self-auto"
+            className="px-6 py-2.5 border border-valiente-signal text-valiente-signal bg-transparent text-xs uppercase tracking-[0.08em] cursor-pointer hover:opacity-75 transition-opacity self-start sm:self-auto"
           >
             Sign Out
           </button>
         </div>
 
-        {/* Dashboard Summary (Paid Revenue ONLY) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-4">
-            <p className="text-[11px] uppercase text-press-black/75">
+        {/* Editorial KPI Strip (cardless hairline dividers, Inter metrics) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+          <div className="border-t border-valiente-signal pt-4 space-y-1">
+            <p className="text-[11px] uppercase tracking-[0.06em] text-valiente-signal/80">
               Total Orders
             </p>
-            <p className="text-2xl text-carbon">{orders.length}</p>
+            <p className="font-hero-statement text-3xl text-valiente-signal">
+              {orders.length}
+            </p>
           </div>
-          <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-4">
-            <p className="text-[11px] uppercase text-press-black/75">
+          <div className="border-t border-valiente-signal pt-4 space-y-1">
+            <p className="text-[11px] uppercase tracking-[0.06em] text-valiente-signal/80">
+              Start Requests
+            </p>
+            <p className="font-hero-statement text-3xl text-valiente-signal">
+              {newRequestsCount}
+            </p>
+          </div>
+          <div className="border-t border-valiente-signal pt-4 space-y-1">
+            <p className="text-[11px] uppercase tracking-[0.06em] text-valiente-signal/80">
+              Working On
+            </p>
+            <p className="font-hero-statement text-3xl text-valiente-signal">
+              {workingOnCount}
+            </p>
+          </div>
+          <div className="border-t border-valiente-signal pt-4 space-y-1">
+            <p className="text-[11px] uppercase tracking-[0.06em] text-valiente-signal/80">
               Paid Revenue
             </p>
             <p
               data-testid="dashboard-paid-revenue"
-              className="text-2xl text-carbon"
+              className="font-hero-statement text-3xl text-valiente-signal"
             >
               LE {paidRevenueEgp}
             </p>
           </div>
-          <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-4">
-            <p className="text-[11px] uppercase text-press-black/75">
-              Awaiting Payment Check
+          <div className="border-t border-valiente-signal pt-4 space-y-1">
+            <p className="text-[11px] uppercase tracking-[0.06em] text-valiente-signal/80">
+              Awaiting Payment
             </p>
-            <p className="text-2xl text-brick-red">{awaitingCount}</p>
+            <p className="font-hero-statement text-3xl text-valiente-signal">
+              {awaitingCount}
+            </p>
           </div>
-          <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-4">
-            <p className="text-[11px] uppercase text-press-black/75">
+          <div className="border-t border-valiente-signal pt-4 space-y-1">
+            <p className="text-[11px] uppercase tracking-[0.06em] text-valiente-signal/80">
               In Production
             </p>
-            <p className="text-2xl text-carbon">{inProductionCount}</p>
+            <p className="font-hero-statement text-3xl text-valiente-signal">
+              {inProductionCount}
+            </p>
           </div>
         </div>
 
@@ -179,14 +210,14 @@ function AdminControlRoom({
         <div
           role="tablist"
           aria-label="Admin sections"
-          className="flex flex-wrap gap-2 border-b border-carbon/15 pb-4"
+          className="flex flex-wrap gap-2 border-y border-valiente-signal py-4"
         >
           {(
             [
-              ["orders", "Orders"],
+              ["orders", "Orders & Batches"],
               ["products", "Products & Pricing"],
+              ["content", "Past Batches & Content"],
               ["messages", "Messages"],
-              ["content", "Content"],
               ["settings", "Settings"],
             ] as const
           ).map(([tabKey, label]) => (
@@ -197,10 +228,10 @@ function AdminControlRoom({
               aria-selected={activeTab === tabKey}
               data-testid={`admin-tab-${tabKey}`}
               onClick={() => setActiveTab(tabKey)}
-              className={`px-5 py-2 rounded-[100px] text-xs uppercase tracking-wider cursor-pointer transition-colors ${
+              className={`px-5 py-2.5 border border-valiente-signal text-xs uppercase tracking-[0.08em] cursor-pointer transition-opacity ${
                 activeTab === tabKey
-                  ? "border-2 border-brick-red text-brick-red bg-soft-grey"
-                  : "border border-carbon/25 text-carbon bg-cream-white"
+                  ? "bg-valiente-signal text-valiente-canvas"
+                  : "bg-transparent text-valiente-signal hover:opacity-75"
               }`}
             >
               {label}
@@ -209,7 +240,10 @@ function AdminControlRoom({
         </div>
 
         {error && (
-          <p role="alert" className="text-xs text-brick-red">
+          <p
+            role="alert"
+            className="text-xs text-valiente-signal border-s-2 border-valiente-signal ps-3"
+          >
             {error}
           </p>
         )}
@@ -218,7 +252,7 @@ function AdminControlRoom({
           <div
             data-testid="proof-gate-error"
             role="alert"
-            className="bg-soft-grey rounded-[6px] border-2 border-brick-red p-4 text-sm text-brick-red"
+            className="border-2 border-valiente-signal p-4 text-xs sm:text-sm text-valiente-signal"
           >
             {proofGateError}
           </div>
@@ -236,8 +270,8 @@ function AdminControlRoom({
           />
         )}
         {activeTab === "products" && <AdminProductsTab />}
-        {activeTab === "messages" && <AdminMessagesTab />}
         {activeTab === "content" && <AdminContentTab />}
+        {activeTab === "messages" && <AdminMessagesTab />}
         {activeTab === "settings" && <AdminSettingsTab />}
       </div>
     </main>

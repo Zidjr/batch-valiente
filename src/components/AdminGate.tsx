@@ -48,11 +48,11 @@ export function AdminGate({
 
   if (!session || session.state !== "admin" || !session.userId) {
     return (
-      <main className="w-full flex-1 bg-cream-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20">
-          <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-8 text-center">
-            <p className="text-sm uppercase tracking-wider text-press-black">
-              Verifying admin session...
+      <main className="w-full flex-1 bg-valiente-canvas text-valiente-signal">
+        <div className="max-w-3xl mx-auto px-4 sm:px-8 py-24">
+          <div className="border-t border-b border-valiente-signal py-10 text-center">
+            <p className="text-xs uppercase tracking-[0.08em] text-valiente-signal">
+              Verifying server-enforced admin session...
             </p>
           </div>
         </div>

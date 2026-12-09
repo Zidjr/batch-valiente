@@ -268,6 +268,28 @@ export async function createAdminFaq(input: {
   return { error: error?.message ?? null };
 }
 
+export async function updateAdminFaq(
+  id: string,
+  patch: Partial<
+    Pick<
+      FaqItem,
+      | "question_en"
+      | "question_ar"
+      | "answer_en"
+      | "answer_ar"
+      | "visible"
+      | "sort_order"
+    >
+  >
+): Promise<{ error: string | null }> {
+  if (!isSupabaseConfigured()) {
+    return { error: "Supabase is not configured yet." };
+  }
+  const supabase = createClient();
+  const { error } = await supabase.from("faqs").update(patch).eq("id", id);
+  return { error: error?.message ?? null };
+}
+
 export async function deleteAdminFaq(
   id: string
 ): Promise<{ error: string | null }> {
@@ -313,6 +335,31 @@ export async function createAdminGalleryItem(input: {
   return { error: error?.message ?? null };
 }
 
+export async function updateAdminGalleryItem(
+  id: string,
+  patch: Partial<
+    Pick<
+      GalleryItem,
+      | "image_path"
+      | "caption_en"
+      | "caption_ar"
+      | "batch_label"
+      | "visible"
+      | "sort_order"
+    >
+  >
+): Promise<{ error: string | null }> {
+  if (!isSupabaseConfigured()) {
+    return { error: "Supabase is not configured yet." };
+  }
+  const supabase = createClient();
+  const { error } = await supabase
+    .from("gallery_items")
+    .update(patch)
+    .eq("id", id);
+  return { error: error?.message ?? null };
+}
+
 export async function deleteAdminGalleryItem(
   id: string
 ): Promise<{ error: string | null }> {
@@ -325,6 +372,39 @@ export async function deleteAdminGalleryItem(
     .delete()
     .eq("id", id);
   return { error: error?.message ?? null };
+}
+
+// --- Orders ---
+
+export async function updateAdminOrder(
+  id: string,
+  patch: Partial<
+    Pick<
+      Order,
+      | "customer_name"
+      | "customer_phone"
+      | "university"
+      | "faculty"
+      | "batch_year"
+      | "address"
+      | "notes"
+    >
+  >
+): Promise<{ data: Order | null; error: string | null }> {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: "Supabase is not configured yet." };
+  }
+  const supabase = createClient();
+  const { data, error } = await supabase
+    .from("orders")
+    .update(patch)
+    .eq("id", id)
+    .select()
+    .single();
+  return {
+    data: (data as Order | null) ?? null,
+    error: error?.message ?? null,
+  };
 }
 
 // --- Settings ---

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import { buildWhatsAppUrl } from "@/lib/contact";
 import {
   fetchAdminMessages,
   updateMessageStatus,
@@ -24,35 +25,39 @@ export function AdminMessagesTab() {
   }, [loadMessages]);
 
   return (
-    <section className="space-y-4">
-      <h2 className="text-2xl text-carbon uppercase">Messages Inbox</h2>
+    <section className="space-y-6">
+      <h2 className="font-display text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
+        Messages Inbox
+      </h2>
       {error && (
-        <p role="alert" className="text-xs text-brick-red">
+        <p
+          role="alert"
+          className="text-xs text-valiente-signal border-s-2 border-valiente-signal ps-3"
+        >
           {error}
         </p>
       )}
       {messages.length === 0 ? (
-        <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-8 text-sm text-press-black">
+        <div className="border-t border-valiente-signal py-8 text-xs text-valiente-signal">
           No customer messages yet.
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-5">
           {messages.map((msg) => {
-            const digits = msg.phone.replace(/[^0-9]/g, "");
-            const waDigits = digits.startsWith("0")
-              ? `20${digits.slice(1)}`
-              : digits;
+            const hasPhone = Boolean(msg.phone.replace(/[^0-9]/g, ""));
             return (
               <div
                 key={msg.id}
                 data-testid={`admin-message-${msg.id}`}
-                className="bg-soft-grey rounded-[6px] border border-carbon/15 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="border-t border-valiente-signal pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
-                <div className="space-y-1">
-                  <p className="text-base text-carbon">
+                <div className="space-y-1.5">
+                  <p className="text-base text-valiente-signal">
                     {msg.name} · {msg.phone}
                   </p>
-                  <p className="text-sm text-press-black">{msg.text}</p>
+                  <p className="text-xs sm:text-sm text-valiente-signal/85">
+                    {msg.text}
+                  </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -65,7 +70,7 @@ export function AdminMessagesTab() {
                       );
                       await loadMessages();
                     }}
-                    className="px-3 py-1.5 rounded-[6px] border border-carbon/25 bg-cream-white text-xs"
+                    className="px-3 py-1.5 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-xs"
                   >
                     <option value="new">New</option>
                     <option value="read">Read</option>
@@ -73,12 +78,12 @@ export function AdminMessagesTab() {
                     <option value="archived">Archived</option>
                   </select>
 
-                  {waDigits && (
+                  {hasPhone && (
                     <a
-                      href={`https://wa.me/${waDigits}`}
+                      href={buildWhatsAppUrl(msg.phone)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-1.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider"
+                      className="px-4 py-1.5 border border-valiente-signal bg-valiente-signal text-valiente-canvas text-xs uppercase tracking-[0.06em] hover:opacity-85"
                     >
                       Reply via WhatsApp
                     </a>

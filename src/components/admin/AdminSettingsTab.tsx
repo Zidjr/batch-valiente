@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import { OWNER_WHATSAPP_DISPLAY } from "@/lib/contact";
 import {
   fetchAdminSettings,
   saveAdminSetting,
 } from "@/lib/supabase/admin-crud";
 
 export function AdminSettingsTab() {
-  const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState(OWNER_WHATSAPP_DISPLAY);
   const [instapayHandle, setInstapayHandle] = useState("");
   const [instapayNumber, setInstapayNumber] = useState("");
   const [depositPercent, setDepositPercent] = useState("50");
@@ -91,48 +92,60 @@ export function AdminSettingsTab() {
   }
 
   return (
-    <section className="space-y-4">
-      <h2 className="text-2xl text-carbon uppercase">Store Settings</h2>
-      <p className="text-xs text-press-black/80">
-        InstaPay public handle/number, WhatsApp contact, deposit %, and lead
-        time only. API/payment secrets are never stored here or in code.
-      </p>
+    <section className="space-y-6">
+      <div className="space-y-2">
+        <h2 className="font-display text-2xl sm:text-4xl tracking-[-0.03em] text-valiente-signal uppercase">
+          Store Settings
+        </h2>
+        <p className="text-xs text-valiente-signal/80">
+          InstaPay public handle/number, owner WhatsApp contact (default{" "}
+          {OWNER_WHATSAPP_DISPLAY}), deposit %, and lead time only. API/payment
+          secrets are never stored here or in code.
+        </p>
+      </div>
 
       {error && (
-        <p role="alert" className="text-xs text-brick-red">
+        <p
+          role="alert"
+          className="text-xs text-valiente-signal border-s-2 border-valiente-signal ps-3"
+        >
           {error}
         </p>
       )}
       {notice && (
-        <p data-testid="settings-saved-notice" className="text-xs text-carbon uppercase">
+        <p
+          data-testid="settings-saved-notice"
+          className="text-xs text-valiente-signal border-s-2 border-valiente-signal ps-3"
+        >
           {notice}
         </p>
       )}
 
       <form
         onSubmit={handleSave}
-        className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-4"
+        className="border-t border-valiente-signal pt-6 space-y-5"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label
               htmlFor="setting-wa"
-              className="block text-xs uppercase text-carbon mb-1"
+              className="block text-xs uppercase tracking-[0.06em] text-valiente-signal mb-1.5"
             >
-              WhatsApp Number
+              Owner WhatsApp Number
             </label>
             <input
               id="setting-wa"
               type="text"
+              placeholder={OWNER_WHATSAPP_DISPLAY}
               value={whatsappNumber}
               onChange={(e) => setWhatsappNumber(e.target.value)}
-              className="w-full px-3 py-2 rounded-[6px] border border-carbon/25 bg-cream-white text-xs"
+              className="w-full px-3 py-2 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-xs"
             />
           </div>
           <div>
             <label
               htmlFor="setting-ip-handle"
-              className="block text-xs uppercase text-carbon mb-1"
+              className="block text-xs uppercase tracking-[0.06em] text-valiente-signal mb-1.5"
             >
               InstaPay Address / Handle
             </label>
@@ -142,13 +155,13 @@ export function AdminSettingsTab() {
               type="text"
               value={instapayHandle}
               onChange={(e) => setInstapayHandle(e.target.value)}
-              className="w-full px-3 py-2 rounded-[6px] border border-carbon/25 bg-cream-white text-xs"
+              className="w-full px-3 py-2 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-xs"
             />
           </div>
           <div>
             <label
               htmlFor="setting-ip-number"
-              className="block text-xs uppercase text-carbon mb-1"
+              className="block text-xs uppercase tracking-[0.06em] text-valiente-signal mb-1.5"
             >
               InstaPay Phone Number
             </label>
@@ -157,13 +170,13 @@ export function AdminSettingsTab() {
               type="text"
               value={instapayNumber}
               onChange={(e) => setInstapayNumber(e.target.value)}
-              className="w-full px-3 py-2 rounded-[6px] border border-carbon/25 bg-cream-white text-xs"
+              className="w-full px-3 py-2 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-xs"
             />
           </div>
           <div>
             <label
               htmlFor="setting-deposit"
-              className="block text-xs uppercase text-carbon mb-1"
+              className="block text-xs uppercase tracking-[0.06em] text-valiente-signal mb-1.5"
             >
               Deposit Percentage (%)
             </label>
@@ -175,13 +188,13 @@ export function AdminSettingsTab() {
               max={100}
               value={depositPercent}
               onChange={(e) => setDepositPercent(e.target.value)}
-              className="w-full px-3 py-2 rounded-[6px] border border-carbon/25 bg-cream-white text-xs"
+              className="w-full px-3 py-2 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-xs"
             />
           </div>
           <div>
             <label
               htmlFor="setting-days"
-              className="block text-xs uppercase text-carbon mb-1"
+              className="block text-xs uppercase tracking-[0.06em] text-valiente-signal mb-1.5"
             >
               Production Lead Time (Days)
             </label>
@@ -191,13 +204,13 @@ export function AdminSettingsTab() {
               min={1}
               value={productionDays}
               onChange={(e) => setProductionDays(e.target.value)}
-              className="w-full px-3 py-2 rounded-[6px] border border-carbon/25 bg-cream-white text-xs"
+              className="w-full px-3 py-2 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-xs"
             />
           </div>
           <div>
             <label
               htmlFor="setting-shipping"
-              className="block text-xs uppercase text-carbon mb-1"
+              className="block text-xs uppercase tracking-[0.06em] text-valiente-signal mb-1.5"
             >
               Cairo Pickup / Shipping Zones
             </label>
@@ -206,7 +219,7 @@ export function AdminSettingsTab() {
               type="text"
               value={shippingNote}
               onChange={(e) => setShippingNote(e.target.value)}
-              className="w-full px-3 py-2 rounded-[6px] border border-carbon/25 bg-cream-white text-xs"
+              className="w-full px-3 py-2 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-xs"
             />
           </div>
         </div>
@@ -224,7 +237,7 @@ export function AdminSettingsTab() {
           <button
             type="submit"
             data-testid="save-settings-btn"
-            className="px-6 py-2 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer"
+            className="px-6 py-2.5 border border-valiente-signal bg-valiente-signal text-valiente-canvas text-xs uppercase tracking-[0.08em] cursor-pointer hover:opacity-85"
           >
             Save Settings
           </button>

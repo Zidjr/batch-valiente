@@ -14,16 +14,16 @@ export default function ForbiddenPage() {
   }
 
   return (
-    <main className="w-full flex-1 bg-cream-white">
-      <div className="max-w-xl mx-auto px-4 sm:px-6 py-20 space-y-6">
-        <div className="bg-soft-grey rounded-[6px] border border-brick-red p-8 space-y-4">
-          <p className="text-xs uppercase tracking-widest text-brick-red">
+    <main className="w-full flex-1 bg-valiente-canvas text-valiente-signal">
+      <div className="max-w-xl mx-auto px-4 sm:px-8 py-[100px] sm:py-[140px] space-y-6">
+        <div className="border-t border-b border-valiente-signal py-8 space-y-5">
+          <p className="text-xs uppercase tracking-[0.08em] text-valiente-signal">
             Access Denied
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
+          <h1 className="font-display text-4xl sm:text-6xl leading-[0.88] tracking-[-0.04em] uppercase text-valiente-signal">
             403 — Forbidden
           </h1>
-          <p className="text-sm text-press-black leading-relaxed">
+          <p className="text-xs sm:text-sm text-valiente-signal leading-relaxed">
             This account does not have server-verified administrator
             privileges. Admin access is enforced by Supabase Auth and Postgres
             Row-Level Security.
@@ -32,13 +32,13 @@ export default function ForbiddenPage() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80"
+              className="px-6 py-2.5 border border-valiente-signal bg-valiente-signal text-valiente-canvas text-xs uppercase tracking-[0.08em] cursor-pointer hover:opacity-85 transition-opacity"
             >
               Sign Out
             </button>
             <Link
               href="/shop"
-              className="px-6 py-2.5 rounded-[100px] border border-carbon/25 text-carbon bg-cream-white text-xs uppercase tracking-wider"
+              className="px-6 py-2.5 border border-valiente-signal text-valiente-signal bg-transparent text-xs uppercase tracking-[0.08em] hover:opacity-75 transition-opacity"
             >
               Return to Shop
             </Link>
