@@ -322,6 +322,22 @@ test.describe("Stage 8: Full Admin Control Room CRUD + Non-Admin 403 Probes", ()
       await page.getByTestId("export-orders-csv").click();
       await expect(page.getByTestId("exported-csv-preview")).toContainText("BCH-8001PD");
 
+      // Print Invoice preview modal on order BCH-8001PD
+      await page.getByTestId("print-invoice-BCH-8001PD").click();
+      const invoiceSheet = page.getByTestId("invoice-sheet");
+      await expect(invoiceSheet).toBeVisible();
+      await expect(invoiceSheet).toContainText("BATCH");
+      await expect(invoiceSheet).toContainText("BCH-8001PD");
+      await expect(invoiceSheet).toContainText("Paid Student");
+      await expect(invoiceSheet).toContainText("Cairo University");
+      await expect(invoiceSheet).toContainText("Pharmacy");
+      await expect(invoiceSheet).toContainText("LE 1100");
+      await expect(invoiceSheet).toContainText("LE 550");
+      await expect(invoiceSheet).toContainText("InstaPay");
+      await expect(page.getByTestId("invoice-print-btn")).toBeVisible();
+      await page.getByTestId("invoice-close-btn").click();
+      await expect(invoiceSheet).toHaveCount(0);
+
       // 2. Products CRUD: Create -> verify on /shop -> Edit price -> verify on /shop -> Delete -> gone from /shop while orders remain
       await page.getByTestId("admin-tab-products").click();
       const form = page.getByTestId("new-product-form");

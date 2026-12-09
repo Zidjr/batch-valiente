@@ -82,3 +82,35 @@
     text-transform: uppercase;
   }
 }
+
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+
+  body {
+    background-color: #f6f1e7 !important;
+    color: #ff1a00 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body.valiente-invoice-open header,
+  body.valiente-invoice-open footer,
+  body.valiente-invoice-open main {
+    display: none !important;
+  }
+
+  body.valiente-invoice-open [data-testid="invoice-preview-modal"] {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #f6f1e7 !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+}

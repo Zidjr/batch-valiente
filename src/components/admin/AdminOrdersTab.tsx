@@ -6,6 +6,7 @@ import { buildWhatsAppUrl } from "@/lib/contact";
 import { buildOrdersCsv, updateAdminOrder } from "@/lib/supabase/admin-crud";
 import type { AdminOrderWithReceipt } from "@/lib/supabase/payments";
 import type { OrderStatus } from "@/types/database";
+import { AdminOrderInvoiceModal } from "./AdminOrderInvoiceModal";
 
 type QueueView = "all" | "requests" | "active" | "closed";
 
@@ -72,6 +73,8 @@ export function AdminOrdersTab({
   });
   const [savingEdit, setSavingEdit] = useState(false);
   const [editError, setEditError] = useState<string | null>(null);
+  const [invoiceOrder, setInvoiceOrder] =
+    useState<AdminOrderWithReceipt | null>(null);
 
   const requestsCount = orders.filter((o) => o.status === "new").length;
   const activeCount = orders.filter((o) => ACTIVE_STATUSES.has(o.status)).length;
@@ -346,6 +349,14 @@ export function AdminOrdersTab({
                         className="px-3 py-1 border border-valiente-signal text-valiente-signal cursor-pointer hover:opacity-75"
                       >
                         {isEditing ? "Close Edit" : "Edit Batch Details"}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid={`print-invoice-${order.code}`}
+                        onClick={() => setInvoiceOrder(order)}
+                        className="px-3 py-1 border border-valiente-signal bg-valiente-signal text-valiente-canvas cursor-pointer hover:opacity-85"
+                      >
+                        Print Invoice
                       </button>
                     </div>
                   </div>
@@ -643,6 +654,12 @@ export function AdminOrdersTab({
             );
           })}
         </div>
+      )}
+      {invoiceOrder && (
+        <AdminOrderInvoiceModal
+          order={invoiceOrder}
+          onClose={() => setInvoiceOrder(null)}
+        />
       )}
     </section>
   );
