@@ -58,7 +58,7 @@
   font-weight: 400 !important;
 }
 
-*:not(.valiente-play-circle),
+*,
 *::before,
 *::after {
   border-radius: 0 !important;
@@ -81,10 +81,4 @@
     line-height: 1.15;
     text-transform: uppercase;
   }
-}
-
-.valiente-play-circle {
-  border-radius: 9999px !important;
-  width: 64px;
-  height: 64px;
 }

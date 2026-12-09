@@ -30,7 +30,10 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
   ).toHaveCount(0);
 
   const playButton = page.getByTestId("valiente-hero-play");
-  await expect(playButton).toBeVisible();
+  await expect(playButton).toHaveCount(0);
+  await expect(
+    page.locator('section[aria-label="Hero showcase"] button')
+  ).toHaveCount(0);
 
   await page.evaluate(() => document.fonts.ready);
 
@@ -53,10 +56,6 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
     const statementStyle = statementEl ? getComputedStyle(statementEl) : null;
     const scrimStyle = scrimEl ? getComputedStyle(scrimEl) : null;
     const bodyStyle = getComputedStyle(document.body);
-    const playEl = document.querySelector(
-      '[data-testid="valiente-hero-play"]'
-    ) as HTMLElement | null;
-    const playStyle = playEl ? getComputedStyle(playEl) : null;
     const toggleEl = document.querySelector(
       '[data-testid="lang-toggle"]'
     ) as HTMLElement | null;
@@ -80,6 +79,8 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
       footerTransform: footerStyle?.textTransform ?? "",
       statementFamily: statementStyle?.fontFamily ?? "",
       statementWeight: statementStyle?.fontWeight ?? "",
+      statementColor: statementStyle?.color ?? "",
+      statementBg: statementStyle?.backgroundColor ?? "",
       statementTransform: statementStyle?.textTransform ?? "",
       scrimBgImage: scrimStyle?.backgroundImage ?? "",
       bodyFamily: bodyStyle.fontFamily,
@@ -87,10 +88,6 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
       bodyTransform: bodyStyle.textTransform,
       bodyBg: bodyStyle.backgroundColor,
       bodyColor: bodyStyle.color,
-      playWidth: playEl ? playEl.getBoundingClientRect().width : 0,
-      playHeight: playEl ? playEl.getBoundingClientRect().height : 0,
-      playRadius: playStyle ? playStyle.borderRadius : "",
-      playBorderColor: playStyle ? playStyle.borderColor : "",
       toggleRadius: toggleStyle ? toggleStyle.borderRadius : "",
       loadedFamilies,
     };
@@ -113,6 +110,8 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
 
   expect(styleCheck.statementFamily.toLowerCase()).toContain("inter");
   expect(styleCheck.statementWeight).toBe("400");
+  expect(styleCheck.statementColor).toBe("rgb(255, 255, 255)");
+  expect(styleCheck.statementBg).toBe("rgba(0, 0, 0, 0)");
   expect(styleCheck.statementTransform).toBe("uppercase");
   expect(styleCheck.scrimBgImage).toBe("none");
 
@@ -122,13 +121,9 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
   expect(styleCheck.bodyBg).toBe("rgb(246, 241, 231)");
   expect(styleCheck.bodyColor).toBe("rgb(255, 26, 0)");
 
-  expect(Math.round(styleCheck.playWidth)).toBe(64);
-  expect(Math.round(styleCheck.playHeight)).toBe(64);
-  expect(styleCheck.playRadius).toBe("9999px");
-  expect(styleCheck.playBorderColor).toBe("rgb(255, 26, 0)");
   expect(styleCheck.toggleRadius).toBe("0px");
 
-  // Confirm single-video hero (no 6-slot carousel)
+  // Confirm single-video hero (no 6-slot carousel, no poster flash, no controls)
   const heroSection = page.locator('section[aria-label="Hero showcase"]');
   const heroVideos = heroSection.locator("video");
   await expect(heroVideos).toHaveCount(1);
@@ -139,6 +134,8 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
     const style = getComputedStyle(video);
     return {
       src: video.getAttribute("src") ?? video.currentSrc,
+      poster: video.getAttribute("poster"),
+      controls: video.controls,
       muted: video.muted,
       loop: video.loop,
       autoplay: video.autoplay,
@@ -148,6 +145,8 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
   });
 
   expect(videoCheck.src).toMatch(/\/videos\/first-drop\.mp4$/);
+  expect(videoCheck.poster).toBeNull();
+  expect(videoCheck.controls).toBe(false);
   expect(videoCheck.muted).toBe(true);
   expect(videoCheck.loop).toBe(true);
   expect(videoCheck.autoplay).toBe(true);
@@ -164,8 +163,6 @@ test("Valiente home page returns 200, uses #f6f1e7 canvas, #ff1a00 ink, Obviousl
   expect(videoRes.headers()["content-type"] ?? "").toContain("video/mp4");
   const videoBody = await videoRes.body();
   expect(videoBody.byteLength).toBeGreaterThan(500_000);
-
-  await playButton.click();
 
   await expect(page.locator('link[rel="icon"][href="/icon.svg"]')).toHaveCount(
     1
