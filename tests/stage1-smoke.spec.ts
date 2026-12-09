@@ -83,11 +83,44 @@ test("Valiente home page returns 200, uses free Inter + Space Grotesk weight 400
   expect(styleCheck.playBorderColor).toBe("rgb(255, 26, 0)");
   expect(styleCheck.toggleRadius).toBe("0px");
 
-  // Confirm play button cycles reel slots cleanly
-  const initialStatus = await page.getByTestId("hero-reel-status").textContent();
+  // Confirm single-video hero (no 6-slot carousel)
+  const heroSection = page.locator('section[aria-label="Hero showcase"]');
+  const heroVideos = heroSection.locator("video");
+  await expect(heroVideos).toHaveCount(1);
+  await expect(heroVideos.first()).toBeVisible();
+
+  const videoCheck = await heroVideos.first().evaluate((el) => {
+    const video = el as HTMLVideoElement;
+    const style = getComputedStyle(video);
+    return {
+      src: video.getAttribute("src") ?? video.currentSrc,
+      muted: video.muted,
+      loop: video.loop,
+      autoplay: video.autoplay,
+      playsInline: video.playsInline,
+      objectFit: style.objectFit,
+    };
+  });
+
+  expect(videoCheck.src).toMatch(/\/videos\/first-drop\.mp4$/);
+  expect(videoCheck.muted).toBe(true);
+  expect(videoCheck.loop).toBe(true);
+  expect(videoCheck.autoplay).toBe(true);
+  expect(videoCheck.playsInline).toBe(true);
+  expect(videoCheck.objectFit).toBe("cover");
+
+  await expect(page.getByTestId("hero-reel-status")).toHaveCount(0);
+  const heroText = (await heroSection.textContent()) ?? "";
+  expect(heroText).not.toContain("01 / 06");
+  expect(heroText).not.toContain("VIDEO SLOT READY");
+
+  const videoRes = await request.get("/videos/first-drop.mp4");
+  expect(videoRes.status()).toBe(200);
+  expect(videoRes.headers()["content-type"] ?? "").toContain("video/mp4");
+  const videoBody = await videoRes.body();
+  expect(videoBody.byteLength).toBeGreaterThan(500_000);
+
   await playButton.click();
-  const nextStatus = await page.getByTestId("hero-reel-status").textContent();
-  expect(nextStatus).not.toBe(initialStatus);
 
   await expect(page.locator('link[rel="icon"][href="/icon.svg"]')).toHaveCount(
     1

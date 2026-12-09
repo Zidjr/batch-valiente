@@ -31,8 +31,8 @@ export const PAST_BATCHES_VIDEO_SLOTS: VideoSlotItem[] = [
     "titleAr": "الإصدار الأول — NOWHERE CLUB",
     "durationLabel": "09.4S",
     "posterSrc": "/images/gallery/batch-01.jpg",
-    "available": false,
-    "videoSrc": null
+    "available": true,
+    "videoSrc": "/videos/first-drop.mp4"
   },
   {
     "id": "broke-millionaires-partnership",
