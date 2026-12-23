@@ -4,9 +4,10 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { COPY, pickText } from "@/lib/i18n/copy";
+import { withBasePath } from "@/lib/basePath";
 
-const HERO_VIDEO_SRC = "/videos/first-drop.mp4";
-const HERO_POSTER_SRC = "/videos/first-drop-poster.jpg";
+const HERO_VIDEO_SRC = withBasePath("/videos/first-drop.mp4");
+const HERO_POSTER_SRC = withBasePath("/videos/first-drop-poster.jpg");
 
 export function ValienteVideoHero() {
   const { locale } = useLocale();

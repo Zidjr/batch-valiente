@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { isPlaceholderImagePath } from "@/lib/images/slots";
+import { withBasePath } from "@/lib/basePath";
 
 interface ProductPhotoCarouselProps {
   images: string[];
@@ -20,7 +21,9 @@ export function ProductPhotoCarousel({
 }: ProductPhotoCarouselProps) {
   const { locale } = useLocale();
   const safeImages =
-    images.length > 0 ? images : ["/images/products/default-garment.svg"];
+    images.length > 0
+      ? images.map(withBasePath)
+      : [withBasePath("/images/products/default-garment.svg")];
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const skipScrollSyncUntilRef = useRef(0);

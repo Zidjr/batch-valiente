@@ -6,6 +6,7 @@ import "./globals.css";
 import { LocaleProvider } from "@/lib/i18n/LocaleContext";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { withBasePath } from "@/lib/basePath";
 
 const obviously = localFont({
   src: "../../assets/fonts/obviously-demo/ObviouslyDemo-Black.otf",
@@ -18,26 +19,26 @@ const obviously = localFont({
 export const metadata: Metadata = {
   title: "Batch",
   description: "Batch — bespoke senior merch in Cairo",
-  manifest: "/site.webmanifest",
+  manifest: withBasePath("/site.webmanifest"),
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: withBasePath("/icon.svg"), type: "image/svg+xml" },
+      { url: withBasePath("/favicon.ico"), sizes: "any" },
+      { url: withBasePath("/favicon-32x32.png"), sizes: "32x32", type: "image/png" },
     ],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: withBasePath("/apple-touch-icon.png"), sizes: "180x180", type: "image/png" },
     ],
     other: [
       {
         rel: "icon",
-        url: "/android-chrome-192x192.png",
+        url: withBasePath("/android-chrome-192x192.png"),
         sizes: "192x192",
         type: "image/png",
       },
       {
         rel: "icon",
-        url: "/android-chrome-512x512.png",
+        url: withBasePath("/android-chrome-512x512.png"),
         sizes: "512x512",
         type: "image/png",
       },
