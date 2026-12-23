@@ -1,4 +1,13 @@
-import { defineConfig, devices } from "@playwright/test";
+import { chromium, defineConfig, devices } from "@playwright/test";
+import fs from "node:fs";
+
+const hasBundledChromium = (() => {
+  try {
+    return fs.existsSync(chromium.executablePath());
+  } catch {
+    return false;
+  }
+})();
 
 export default defineConfig({
   testDir: "./tests",
@@ -20,7 +29,10 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        ...(hasBundledChromium ? {} : { channel: "chrome" }),
+      },
     },
   ],
 });

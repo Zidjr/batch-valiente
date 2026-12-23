@@ -102,7 +102,7 @@ function CheckoutContent() {
   const hasInstaPayConfigured = Boolean(settings.handle || settings.number);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-16 space-y-6 sm:space-y-8">
       <div className="border-b border-carbon/15 pb-6 space-y-3">
         <span className="inline-block px-4 py-1 rounded-[100px] border border-carbon/30 bg-soft-grey text-xs uppercase tracking-wider text-carbon">
           {pickText(COPY.checkout.onlyMethodBadge, locale)}
@@ -130,7 +130,7 @@ function CheckoutContent() {
                 <p className="text-xs uppercase text-press-black/70">
                   {pickText(COPY.checkout.handleLabel, locale)}
                 </p>
-                <p className="text-carbon">{settings.handle}</p>
+                <p dir="ltr" className="text-carbon">{settings.handle}</p>
               </div>
             )}
             {settings.number && (
@@ -138,7 +138,7 @@ function CheckoutContent() {
                 <p className="text-xs uppercase text-press-black/70">
                   {pickText(COPY.checkout.numberLabel, locale)}
                 </p>
-                <p className="text-carbon">{settings.number}</p>
+                <p dir="ltr" className="text-carbon">{settings.number}</p>
               </div>
             )}
           </div>
@@ -163,11 +163,15 @@ function CheckoutContent() {
           <input
             id="checkout-code"
             type="text"
+            inputMode="search"
+            enterKeyHint="search"
+            dir="ltr"
+            autoCapitalize="characters"
             required
             placeholder="BCH-XXXXXX"
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm uppercase"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-base md:text-sm uppercase"
           />
         </div>
         <div>
@@ -180,15 +184,18 @@ function CheckoutContent() {
           <input
             id="checkout-phone"
             type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            dir="ltr"
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-base md:text-sm"
           />
         </div>
         <button
           type="submit"
-          className="px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80"
+          className="w-full sm:w-auto min-h-[48px] sm:min-h-[44px] px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80"
         >
           {pickText(COPY.checkout.findOrderBtn, locale)}
         </button>
@@ -268,11 +275,11 @@ function CheckoutContent() {
               {pickText(COPY.checkout.awaitingNote, locale)}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <button
                 type="submit"
                 disabled={uploading}
-                className="px-7 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80 disabled:opacity-50"
+                className="w-full sm:w-auto min-h-[48px] px-7 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80 disabled:opacity-50"
               >
                 {uploading
                   ? pickText(COPY.checkout.uploadingBtn, locale)
@@ -280,7 +287,7 @@ function CheckoutContent() {
               </button>
               <Link
                 href={`/track?code=${encodeURIComponent(order.code)}`}
-                className="px-6 py-2.5 rounded-[100px] border border-carbon/25 text-carbon bg-cream-white text-xs uppercase tracking-wider"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-6 py-2.5 rounded-[100px] border border-carbon/25 text-carbon bg-cream-white text-xs uppercase tracking-wider"
               >
                 {pickText(COPY.order.trackOrderLink, locale)}
               </Link>

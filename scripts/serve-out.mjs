@@ -3,8 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 const OUT_DIR = path.resolve(process.cwd(), "out");
+const BASE_PATH = "/batch-valiente";
 const HOST = "127.0.0.1";
-const PORT = 3000;
+const PORT = Number.parseInt(process.env.PORT ?? "3000", 10);
 
 const MIME_TYPES = new Map([
   [".html", "text/html; charset=utf-8"],
@@ -19,14 +20,22 @@ const MIME_TYPES = new Map([
   [".webmanifest", "application/manifest+json"],
   [".png", "image/png"],
   [".jpg", "image/jpeg"],
+  [".webp", "image/webp"],
   [".mp4", "video/mp4"],
   [".ico", "image/x-icon"],
   [".txt", "text/plain; charset=utf-8"],
 ]);
 
 function resolveSafePath(urlPath) {
-  const cleanPath = decodeURIComponent(urlPath.split("?")[0]);
-  const relativePath = cleanPath === "/" ? "index.html" : cleanPath.replace(/^\/+/, "");
+  let cleanPath = decodeURIComponent(urlPath.split("?")[0]);
+  if (cleanPath === BASE_PATH) {
+    cleanPath = "/";
+  } else if (cleanPath.startsWith(`${BASE_PATH}/`)) {
+    cleanPath = cleanPath.slice(BASE_PATH.length);
+  }
+
+  const relativePath =
+    cleanPath === "/" ? "index.html" : cleanPath.replace(/^\/+/, "");
   const candidate = path.resolve(OUT_DIR, relativePath);
 
   if (candidate !== OUT_DIR && !candidate.startsWith(OUT_DIR + path.sep)) {
@@ -107,5 +116,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Serving ${OUT_DIR} at http://${HOST}:${PORT}`);
+  console.log(`Serving ${OUT_DIR} at http://${HOST}:${PORT}${BASE_PATH}/`);
 });

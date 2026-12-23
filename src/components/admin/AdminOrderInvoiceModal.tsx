@@ -59,7 +59,7 @@ export function AdminOrderInvoiceModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Invoice for order ${order.code}`}
-      className="fixed inset-0 z-50 overflow-y-auto bg-valiente-canvas text-valiente-signal p-4 sm:p-8"
+      className="fixed inset-0 z-50 valiente-drawer-height overflow-y-auto bg-valiente-canvas text-valiente-signal px-4 sm:px-8 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))]"
     >
       <div className="max-w-4xl mx-auto space-y-8">
         {/* Top Action Bar (hidden when printing) */}
@@ -72,7 +72,7 @@ export function AdminOrderInvoiceModal({
               type="button"
               data-testid="invoice-print-btn"
               onClick={() => window.print()}
-              className="px-6 py-2.5 border border-valiente-signal bg-valiente-signal text-valiente-canvas text-xs uppercase tracking-[0.08em] cursor-pointer hover:opacity-85"
+              className="min-h-[44px] px-6 py-2.5 border border-valiente-signal bg-valiente-signal text-valiente-canvas text-xs uppercase tracking-[0.08em] cursor-pointer hover:opacity-85"
             >
               Print / Save as PDF
             </button>
@@ -80,7 +80,7 @@ export function AdminOrderInvoiceModal({
               type="button"
               data-testid="invoice-close-btn"
               onClick={onClose}
-              className="px-5 py-2.5 border border-valiente-signal text-valiente-signal bg-transparent text-xs uppercase tracking-[0.08em] cursor-pointer hover:opacity-75"
+              className="min-h-[44px] min-w-[44px] px-5 py-2.5 border border-valiente-signal text-valiente-signal bg-transparent text-xs uppercase tracking-[0.08em] cursor-pointer hover:opacity-75"
             >
               Close
             </button>

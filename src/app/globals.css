@@ -23,6 +23,11 @@
 }
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
   html,
   body {
     background-color: #f6f1e7;
@@ -30,6 +35,17 @@
     font-family: "Space Grotesk", "Geeza Pro", "Arial", sans-serif;
     font-weight: 400;
     text-transform: uppercase;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
   }
 
   input,
@@ -44,6 +60,24 @@
   textarea::placeholder {
     color: rgba(255, 26, 0, 0.55);
   }
+}
+
+/* Prevent iOS Safari auto-zoom on form focus (< 768px) without disabling user zoom */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Enforce zero letter-spacing on Arabic RTL script while preserving LTR brand mark & codes */
+html[dir="rtl"] body {
+  text-transform: none;
+}
+
+html[dir="rtl"] *:not(.font-brand-wordmark):not([dir="ltr"]) {
+  letter-spacing: 0 !important;
 }
 
 *,
@@ -81,6 +115,34 @@
     line-height: 1.15;
     text-transform: uppercase;
   }
+
+  /* svh with vh fallback for scrolling hero above-the-fold framing */
+  .valiente-hero-height {
+    min-height: calc(100vh - 120px);
+    min-height: calc(100svh - 120px);
+  }
+
+  @media (min-width: 768px) {
+    .valiente-hero-height {
+      min-height: 90vh;
+      min-height: 90svh;
+    }
+  }
+
+  /* dvh with vh fallback for fixed drawers & sheets */
+  .valiente-drawer-height {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .valiente-sheet-max-height {
+    max-height: 85vh;
+    max-height: 85dvh;
+  }
+}
+
+body.valiente-invoice-open [data-testid="mobile-bottom-nav"] {
+  display: none !important;
 }
 
 @media print {

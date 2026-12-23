@@ -120,7 +120,7 @@ function TrackOrderContent() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-16 space-y-6 sm:space-y-8">
       <div className="border-b border-carbon/15 pb-6 space-y-2">
         <div className="flex items-center gap-3 text-carbon">
           <SketchBoxIcon className="w-8 h-8" />
@@ -147,11 +147,15 @@ function TrackOrderContent() {
           <input
             id="track-code"
             type="text"
+            inputMode="search"
+            enterKeyHint="search"
+            dir="ltr"
+            autoCapitalize="characters"
             required
             placeholder="BCH-XXXXXX"
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm uppercase"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-base md:text-sm uppercase"
           />
         </div>
         <div>
@@ -164,16 +168,19 @@ function TrackOrderContent() {
           <input
             id="track-phone"
             type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            dir="ltr"
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-base md:text-sm"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80"
+          className="w-full sm:w-auto min-h-[48px] sm:min-h-[44px] px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80"
         >
           {pickText(COPY.track.lookupBtn, locale)}
         </button>
@@ -194,7 +201,10 @@ function TrackOrderContent() {
           <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-carbon/15 pb-4">
               <div>
-                <p className="text-2xl font-display tracking-[-0.04em] text-valiente-signal">
+                <p
+                  dir="ltr"
+                  className="text-2xl font-display tracking-[-0.04em] text-valiente-signal"
+                >
                   {order.code}
                 </p>
                 <p className="text-xs text-press-black">
@@ -373,7 +383,7 @@ function TrackOrderContent() {
                       </p>
                     )}
 
-                    <div className="flex flex-wrap gap-3">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                       <button
                         type="button"
                         data-testid="approve-proof-btn"
@@ -381,7 +391,7 @@ function TrackOrderContent() {
                         onClick={() =>
                           handleProofDecision(latestProof.id, "approved")
                         }
-                        className="px-6 py-2 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-soft-grey"
+                        className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-soft-grey"
                       >
                         {pickText(COPY.track.approveProofBtn, locale)}
                       </button>
@@ -395,7 +405,7 @@ function TrackOrderContent() {
                             "changes_requested"
                           )
                         }
-                        className="px-5 py-2 rounded-[100px] border border-carbon/30 text-carbon bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-soft-grey"
+                        className="w-full sm:w-auto min-h-[48px] px-5 py-2.5 rounded-[100px] border border-carbon/30 text-carbon bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-soft-grey"
                       >
                         {pickText(COPY.track.requestChangesBtn, locale)}
                       </button>

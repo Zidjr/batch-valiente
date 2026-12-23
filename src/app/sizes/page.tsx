@@ -2,6 +2,7 @@
 
 import React, { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { QuantityStepper } from "@/components/QuantityStepper";
 import { SketchGroupIcon } from "@/components/SketchIcons";
 import { useLocale } from "@/lib/i18n/LocaleContext";
 import { COPY, pickText } from "@/lib/i18n/copy";
@@ -86,7 +87,7 @@ function SizesSheetContent() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-16 space-y-6 sm:space-y-8">
       <div className="border-b border-carbon/15 pb-6 space-y-2">
         <div className="flex items-center gap-3 text-carbon">
           <SketchGroupIcon className="w-8 h-8" />
@@ -113,17 +114,21 @@ function SizesSheetContent() {
           <input
             id="sizes-code"
             type="text"
+            inputMode="search"
+            enterKeyHint="search"
+            dir="ltr"
+            autoCapitalize="characters"
             required
             placeholder="BCH-XXXXXX"
             value={codeInput}
             onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
-            className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm uppercase"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-base md:text-sm uppercase"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80"
+          className="w-full sm:w-auto min-h-[48px] sm:min-h-[44px] px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80"
         >
           {pickText(COPY.sizes.loadBtn, locale)}
         </button>
@@ -139,7 +144,10 @@ function SizesSheetContent() {
         <div className="space-y-6">
           <div className="bg-soft-grey rounded-[6px] border border-carbon/15 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-2xl font-display tracking-[-0.04em] text-valiente-signal">
+              <p
+                dir="ltr"
+                className="text-2xl font-display tracking-[-0.04em] text-valiente-signal"
+              >
                 {sheet.code}
               </p>
               <p className="text-xs text-press-black">
@@ -196,7 +204,7 @@ function SizesSheetContent() {
                     id="entry-size"
                     value={size}
                     onChange={(e) => setSize(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-base md:text-sm"
                   >
                     <option value="S">S</option>
                     <option value="M">M</option>
@@ -211,14 +219,12 @@ function SizesSheetContent() {
                   >
                     {pickText(COPY.sizes.qty, locale)}
                   </label>
-                  <input
+                  <QuantityStepper
                     id="entry-qty"
-                    type="number"
                     min={1}
                     required
                     value={qty}
-                    onChange={(e) => setQty(Number(e.target.value) || 1)}
-                    className="w-full px-3.5 py-2.5 rounded-[6px] border border-carbon/25 bg-cream-white text-press-black text-sm"
+                    onChange={setQty}
                   />
                 </div>
               </div>
@@ -232,7 +238,7 @@ function SizesSheetContent() {
               <button
                 type="submit"
                 disabled={adding}
-                className="px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-[100px] border-2 border-brick-red text-brick-red bg-cream-white text-xs uppercase tracking-wider cursor-pointer hover:bg-cream-white/80"
               >
                 {adding
                   ? pickText(COPY.sizes.addingBtn, locale)

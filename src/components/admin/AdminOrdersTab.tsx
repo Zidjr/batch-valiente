@@ -164,18 +164,32 @@ export function AdminOrdersTab({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <input
-            type="search"
-            placeholder="Search code, name, phone, university..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="px-3 py-2 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-xs"
-          />
+          <form
+            role="search"
+            onSubmit={(e) => e.preventDefault()}
+            className="flex items-stretch gap-2 w-full sm:w-auto"
+          >
+            <input
+              type="search"
+              inputMode="search"
+              enterKeyHint="search"
+              placeholder="Search code, name, phone, university..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="flex-1 min-w-0 min-h-[44px] sm:min-h-0 px-3 py-2 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-base md:text-xs"
+            />
+            <button
+              type="submit"
+              className="min-h-[44px] min-w-[44px] sm:min-h-0 px-3.5 py-2 border border-valiente-signal bg-valiente-signal text-valiente-canvas text-xs uppercase tracking-[0.06em] cursor-pointer hover:opacity-85 shrink-0"
+            >
+              Search
+            </button>
+          </form>
           <select
             aria-label="Filter by phase"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-xs"
+            className="min-h-[44px] sm:min-h-0 px-3 py-2 border border-valiente-signal bg-valiente-canvas text-valiente-signal text-base md:text-xs"
           >
             <option value="all">All Phases</option>
             {ORDER_PHASES.map((phase) => (
@@ -275,7 +289,10 @@ export function AdminOrdersTab({
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="text-2xl font-display tracking-[-0.04em] text-valiente-signal">
+                      <span
+                        dir="ltr"
+                        className="text-2xl font-display tracking-[-0.04em] text-valiente-signal"
+                      >
                         {order.code}
                       </span>
                       <span
@@ -302,7 +319,8 @@ export function AdminOrdersTab({
                     </div>
 
                     <p className="text-sm text-valiente-signal">
-                      {order.customer_name} · {order.customer_phone}
+                      {order.customer_name} ·{" "}
+                      <span dir="ltr">{order.customer_phone}</span>
                       {order.university ? ` · ${order.university}` : ""}
                       {order.faculty ? ` (${order.faculty})` : ""}
                       {order.batch_year ? ` · ${order.batch_year}` : ""}

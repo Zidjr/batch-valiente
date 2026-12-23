@@ -11,14 +11,23 @@ export function pickText(text: BiText, locale: Locale): string {
 
 export const COPY = {
   nav: {
+    home: { en: "Home", ar: "الرئيسية" },
     shop: { en: "Shop", ar: "المتجر" },
     order: { en: "Start Batch", ar: "اطلب لدفعتك" },
+    mobileOrder: { en: "Order", ar: "اطلب" },
     sizes: { en: "Size Sheet", ar: "المقاسات" },
+    mobileSizes: { en: "Sizes", ar: "المقاسات" },
     track: { en: "Track", ar: "تتبع" },
     sizeGuide: { en: "Size Guide", ar: "دليل المقاسات" },
+    checkout: { en: "InstaPay Checkout", ar: "الدفع إنستاباي" },
     howItWorks: { en: "How It Works", ar: "كيف نعمل" },
+    gallery: { en: "Past Batches", ar: "دفعات سابقة" },
+    deliveryPolicy: { en: "Delivery & Policy", ar: "سياسة التسليم" },
     faq: { en: "FAQ", ar: "الأسئلة الشائعة" },
     contact: { en: "Contact", ar: "تواصل معنا" },
+    menu: { en: "Menu", ar: "القائمة" },
+    closeMenu: { en: "Close menu", ar: "إغلاق القائمة" },
+    moreSection: { en: "Guides & Info", ar: "الأدلة والمعلومات" },
     toggleLabel: { en: "العربية", ar: "EN" },
   },
   hero: {
@@ -266,6 +275,90 @@ export const COPY = {
       en: "Real product photography loads below — swipe left/right on mobile or use arrows/dots on desktop to view every angle. Live EGP prices & ordering connect via Supabase.",
       ar: "تُعرض الصور الحقيقية للمنتجات أدناه — اسحب يميناً ويساراً على الهاتف أو استخدم الأسهم والنقاط لمشاهدة كل الزوايا.",
     },
+    searchPlaceholder: {
+      en: "Search blanks...",
+      ar: "ابحث عن القطع...",
+    },
+    searchSubmit: {
+      en: "Search",
+      ar: "بحث",
+    },
+    filterBtn: {
+      en: "Filter",
+      ar: "تصفية",
+    },
+    filterTitle: {
+      en: "Filter & Sort Blanks",
+      ar: "تصفية وترتيب القطع",
+    },
+    categoryLabel: {
+      en: "Garment Type",
+      ar: "نوع القطعة",
+    },
+    pricingLabel: {
+      en: "Pricing",
+      ar: "التسعير",
+    },
+    sortLabel: {
+      en: "Sort By",
+      ar: "الترتيب",
+    },
+    allOption: {
+      en: "All",
+      ar: "الكل",
+    },
+    catRingerTees: {
+      en: "Ringer Tees",
+      ar: "تيشيرت رينجر",
+    },
+    catShirts: {
+      en: "Shirts",
+      ar: "قمصان",
+    },
+    catHoodieSets: {
+      en: "Hoodie Sets",
+      ar: "أطقم هودي",
+    },
+    catOther: {
+      en: "Other",
+      ar: "أخرى",
+    },
+    pricingPriced: {
+      en: "Priced (EGP)",
+      ar: "بسعر محدد",
+    },
+    pricingTbc: {
+      en: "Quote / TBC",
+      ar: "عرض سعر",
+    },
+    sortFeatured: {
+      en: "Featured",
+      ar: "المميزة",
+    },
+    sortPriceAsc: {
+      en: "Price: Low to High",
+      ar: "السعر: الأقل للأعلى",
+    },
+    sortPriceDesc: {
+      en: "Price: High to Low",
+      ar: "السعر: الأعلى للأقل",
+    },
+    showResults: {
+      en: "Show Results",
+      ar: "عرض النتائج",
+    },
+    clearFilters: {
+      en: "Clear",
+      ar: "مسح",
+    },
+    noMatches: {
+      en: "No pieces match your current search or filters.",
+      ar: "لا توجد قطع مطابقة لبحثك أو التصفية الحالية.",
+    },
+    resultsLabel: {
+      en: "pieces",
+      ar: "قطع",
+    },
   },
   product: {
     backToShop: { en: "Back to Shop", ar: "العودة للمتجر" },
@@ -301,6 +394,18 @@ export const COPY = {
       en: "Start Bespoke Batch Order",
       ar: "ابدأ طلب دفعتك المخصص",
     },
+    policySummaryTitle: {
+      en: "Proof Approval & Delivery",
+      ar: "اعتماد البروفة والتوصيل",
+    },
+    policySummaryBody: {
+      en: "Production starts only after your class approves the design proof. Delivery across Cairo, Giza, October & New Cairo in 3-5 working days (pre-orders 7-10 days). InstaPay only.",
+      ar: "يبدأ التنفيذ فقط بعد اعتماد بروفة التصميم. التوصيل في القاهرة والجيزة وأكتوبر والقاهرة الجديدة خلال 3-5 أيام عمل (الطلبات المسبقة 7-10 أيام). الدفع عبر إنستاباي فقط.",
+    },
+  },
+  stepper: {
+    decrease: { en: "Decrease quantity", ar: "تقليل الكمية" },
+    increase: { en: "Increase quantity", ar: "زيادة الكمية" },
   },
   order: {
     heading: { en: "START BESPOKE ORDER", ar: "ابدأ طلب الدفعة المخصص" },

@@ -11,6 +11,7 @@ interface ProductPhotoCarouselProps {
   alt: string;
   testIdPrefix?: string;
   showThumbnails?: boolean;
+  compactMobile?: boolean;
 }
 
 export function ProductPhotoCarousel({
@@ -18,6 +19,7 @@ export function ProductPhotoCarousel({
   alt,
   testIdPrefix,
   showThumbnails = false,
+  compactMobile = false,
 }: ProductPhotoCarouselProps) {
   const { locale } = useLocale();
   const safeImages =
@@ -61,9 +63,13 @@ export function ProductPhotoCarousel({
   }
 
   return (
-    <div className="space-y-3 w-full">
+    <div className="space-y-2.5 sm:space-y-3 w-full">
       {/* Midnight #0a0a0a strictly as a frame around media */}
-      <div className="relative w-full aspect-[4/5] bg-valiente-midnight p-2 sm:p-3 border border-valiente-signal overflow-hidden">
+      <div
+        className={`relative w-full aspect-[4/5] bg-valiente-midnight border border-valiente-signal overflow-hidden ${
+          compactMobile ? "p-1.5 sm:p-3" : "p-2 sm:p-3"
+        }`}
+      >
         <div
           ref={trackRef}
           dir="ltr"
@@ -98,7 +104,11 @@ export function ProductPhotoCarousel({
                 ? `${testIdPrefix}-placeholder-badge`
                 : "product-placeholder-badge"
             }
-            className="absolute top-4 start-4 px-2.5 py-1 border border-valiente-signal bg-valiente-canvas text-[11px] uppercase tracking-[0.06em] text-valiente-signal pointer-events-none"
+            className={`absolute border border-valiente-signal bg-valiente-canvas uppercase tracking-[0.06em] text-valiente-signal pointer-events-none ${
+              compactMobile
+                ? "top-2 start-2 px-1.5 py-0.5 text-[9px] sm:top-4 sm:start-4 sm:px-2.5 sm:py-1 sm:text-[11px]"
+                : "top-4 start-4 px-2.5 py-1 text-[11px]"
+            }`}
           >
             {locale === "ar" ? "صورة تجريبية" : "PLACEHOLDER"}
           </span>
@@ -107,8 +117,13 @@ export function ProductPhotoCarousel({
         {hasMultiple && (
           <>
             <span
+              dir="ltr"
               data-testid={testIdPrefix ? `${testIdPrefix}-counter` : undefined}
-              className="absolute top-4 end-4 px-2.5 py-1 border border-valiente-signal bg-valiente-canvas text-[11px] uppercase text-valiente-signal pointer-events-none"
+              className={`absolute border border-valiente-signal bg-valiente-canvas uppercase text-valiente-signal pointer-events-none ${
+                compactMobile
+                  ? "top-2 end-2 px-1.5 py-0.5 text-[10px] sm:top-4 sm:end-4 sm:px-2.5 sm:py-1 sm:text-[11px]"
+                  : "top-4 end-4 px-2.5 py-1 text-[11px]"
+              }`}
             >
               {currentIdx + 1} / {safeImages.length}
             </span>
@@ -118,7 +133,7 @@ export function ProductPhotoCarousel({
               aria-label="Previous photo"
               data-testid={testIdPrefix ? `${testIdPrefix}-prev` : undefined}
               onClick={() => goTo(currentIdx - 1)}
-              className="hidden sm:inline-flex items-center justify-center absolute left-4 top-1/2 -translate-y-1/2 w-8 h-8 border border-valiente-signal bg-valiente-canvas text-valiente-signal hover:opacity-75 transition-opacity cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 border border-valiente-signal bg-valiente-canvas text-valiente-signal hover:opacity-75 transition-opacity cursor-pointer"
             >
               <svg
                 width="14"
@@ -138,7 +153,7 @@ export function ProductPhotoCarousel({
               aria-label="Next photo"
               data-testid={testIdPrefix ? `${testIdPrefix}-next` : undefined}
               onClick={() => goTo(currentIdx + 1)}
-              className="hidden sm:inline-flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 border border-valiente-signal bg-valiente-canvas text-valiente-signal hover:opacity-75 transition-opacity cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 border border-valiente-signal bg-valiente-canvas text-valiente-signal hover:opacity-75 transition-opacity cursor-pointer"
             >
               <svg
                 width="14"
@@ -153,7 +168,13 @@ export function ProductPhotoCarousel({
               </svg>
             </button>
 
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 border border-valiente-signal bg-valiente-canvas">
+            <div
+              className={`absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 border border-valiente-signal bg-valiente-canvas ${
+                compactMobile
+                  ? "bottom-2 px-2 py-1 sm:bottom-4 sm:px-2.5 sm:py-1.5"
+                  : "bottom-4 px-2.5 py-1.5"
+              }`}
+            >
               {safeImages.map((src, idx) => (
                 <button
                   key={`${src}-dot-${idx}`}
@@ -187,7 +208,7 @@ export function ProductPhotoCarousel({
               type="button"
               onClick={() => goTo(idx)}
               aria-label={`${alt} ${idx + 1}`}
-              className={`relative w-16 h-20 overflow-hidden cursor-pointer bg-valiente-midnight p-1 border transition-opacity ${
+              className={`relative w-16 h-20 min-w-[44px] min-h-[44px] overflow-hidden cursor-pointer bg-valiente-midnight p-1 border transition-opacity ${
                 idx === currentIdx
                   ? "border-valiente-signal opacity-100"
                   : "border-valiente-signal/40 opacity-65 hover:opacity-100"
